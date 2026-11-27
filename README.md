@@ -29,7 +29,7 @@ Las tres comparten la misma lógica y cambian solo la presentación.
 - [Versión B · Sendero](https://sara-galvez.github.io/rumbo-prototipo/versiones/version-b.html): el camino de lecciones en zigzag, sin tarjetas.
 - [Versión C · Madrugada](https://sara-galvez.github.io/rumbo-prototipo/versiones/version-c.html): oscura siempre, pensada para el trayecto de las 5 a. m.
 
-`reports/versiones-comparadas.png` las muestra lado a lado. La versión que se usa está marcada en la etiqueta `<html data-ui="…">` de `index.html`.
+`reports/versiones-comparadas.png` las muestra lado a lado. La versión principal es la B · Sendero; está marcada en la etiqueta `<html data-ui="b">` de `index.html`.
 
 ## Pruebas
 

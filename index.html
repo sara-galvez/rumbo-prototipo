@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-ui="a">
+<html lang="es" data-ui="b">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -159,10 +159,10 @@ tr.tap{cursor:pointer}tr.tap:hover td,tr.sel td{background:var(--mtint)}
 :root[data-ui=b] .kpi:nth-child(2){background:var(--tint)}
 .vpath{display:none}
 :root[data-ui=b] .path,:root[data-ui=b] .lessonCard .hint{display:none}
-:root[data-ui=b] .vpath{display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0 4px}
-.vnode{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 20px Nunito,system-ui,sans-serif;border:0;color:#fff;background:var(--line);box-shadow:0 6px 0 light-dark(#D9CFBC,#262350);position:relative}
-.vnode.done{background:var(--mint);box-shadow:0 6px 0 var(--mint2)}
-.vnode.now{background:var(--coral);box-shadow:0 6px 0 var(--coral2);width:78px;height:78px}
+:root[data-ui=b] .vpath{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 0}
+.vnode{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 17px Nunito,system-ui,sans-serif;border:0;color:#fff;background:var(--line);box-shadow:0 4px 0 light-dark(#D9CFBC,#262350);position:relative}
+.vnode.done{background:var(--mint);box-shadow:0 4px 0 var(--mint2)}
+.vnode.now{background:var(--coral);box-shadow:0 5px 0 var(--coral2);width:56px;height:56px}
 .vnode.lock{color:var(--soft)}
 .vnode .tag{position:absolute;left:calc(100% + 12px);white-space:nowrap;font-size:14px;font-weight:800;color:var(--coral2);background:var(--tint);border-radius:10px;padding:4px 10px}
 /* C · Madrugada: pensada para las 5 a. m. del trayecto; oscura siempre y con el sol en coral */
@@ -365,8 +365,9 @@ leccion(){const p=S.p,c=p.comps[p.mesActual],n=p.leccion;
   else if(S.mode=='manejando')pane=`<div class="drive fade"><h3 style="color:#fff">Modo manejando</h3><p>No mires la pantalla. Rumbo te va hablando.</p><button class="big" id="play" aria-label="Reproducir o pausar">${ICON.play}</button><p id="say" style="min-height:24px">Toca una vez y sigue la vía.</p></div>`;
   else if(S.mode=='pasajero'){const e=S.lesson.escenas;pane=`<div class="scene fade" id="scene"><span class="o"></span><span class="o2"></span><span class="n" id="sn">Escena 1 de ${e.length}</span><h3 id="st">${esc(e[0].t)}</h3><p id="sd">${esc(e[0].d)}</p></div><button class="btn i" id="play">Ver lección narrada</button>`}
   else pane=`<h3 style="margin:14px 0 8px">¿Cómo vas hoy?</h3><div class="modes"><button class="mode" data-mode="manejando">${ICON.car}Voy manejando<small>Solo audio, tipo podcast</small></button><button class="mode" data-mode="pasajero">${ICON.bus}Voy de pasajero<small>Video narrado</small></button></div>`;
-  const zz=[0,46,70,46,0,-46,-70,-46];
-  const vpath=`<div class="vpath">${[1,2,3,4,5,6,7,8].map(i=>`<div class="vnode ${i<n?'done':i==n?'now':'lock'}" style="transform:translateX(${zz[i-1]}px)" aria-label="Lección ${i}">${i<n?'✓':i>n?ICON.lock:i}${i==n?'<span class="tag">Hoy</span>':''}</div>`).join('')}</div>`;
+  const zz=[0,36,56,36,0,-36,-56,-36];
+  const vFrom=Math.max(1,Math.min(n-2,4)),vTo=Math.min(8,vFrom+4);
+  const vpath=`<div class="vpath">${vFrom>1?`<span class="chip m">${vFrom-1} lecciones aprobadas antes</span>`:''}${[1,2,3,4,5,6,7,8].filter(i=>i>=vFrom&&i<=vTo).map(i=>`<div class="vnode ${i<n?'done':i==n?'now':'lock'}" style="transform:translateX(${zz[i-1]}px)" aria-label="Lección ${i}">${i<n?'✓':i>n?ICON.lock:i}${i==n?'<span class="tag">Hoy</span>':''}</div>`).join('')}</div>`;
   return top()+`<div class="card lessonCard"><p class="step">Competencia de ${MESES[now.getMonth()]} · ${esc(p.area)} hacia ${esc(p.destino)}</p><h2>${esc(c.nombre)}</h2><div class="path">${stops}</div>${vpath}<p class="hint">Lección ${n} de 8 · ${p.hechas} aprobadas · la siguiente se abre al aprobar esta</p></div>
   ${S.lesson&&!S.busy?`<p style="font-weight:800">Hoy: ${esc(S.lesson.titulo)}</p>`:''}${pane}
   <div class="card"><h3>Pendientes</h3><ul class="list"><li>Examen de esta lección: se libera antes del mediodía</li><li>Reto aplicado de ${MESES[now.getMonth()]}: ${esc(S.lesson?.reto||fb(p.destino,'lesson').reto)}</li><li>Lecciones ${n<8?n+1+' a 8':'8'} de ${esc(c.nombre)}</li><li>Horas guardadas vencen el ${vence}</li></ul></div>
