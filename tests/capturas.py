@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "reports" / "capturas"
 OUT.mkdir(parents=True, exist_ok=True)
 VERS = {"a": "A · Pulida", "b": "B · Sendero", "c": "C · Madrugada", "d": "D · Camioneta", "e": "E · Pasaporte", "f": "F · Lotería", "g": "G · Hora de vuelta"}
-PASOS = ["Portada", "Lección", "Examen", "Recompensa", "Tablero RR. HH."]
+PASOS = ["Inicio", "Lección", "Examen", "Recompensa", "Tablero RR. HH."]
 
 
 def capturar(page, nombre):
@@ -25,8 +25,8 @@ with sync_playwright() as p:
         ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True, has_touch=True, color_scheme="light")
         pg = ctx.new_page()
         pg.goto((ROOT / "versiones" / f"version-{v}.html").as_uri() + "#test")
-        capturar(pg, f"{v}-1.png")
-        pg.click("#have"); capturar(pg, f"{v}-2.png")
+        pg.click("#have"); capturar(pg, f"{v}-1.png")
+        pg.click("#go-lesson"); capturar(pg, f"{v}-2.png")
         pg.click("[data-mode=pasajero]"); pg.click("#noon"); pg.wait_for_selector(".qq")
         c = pg.evaluate("window.__rumbo.S.exam.mc[0].c"); pg.click(f"[data-pick='{c}']"); pg.click("#check")
         capturar(pg, f"{v}-3.png")

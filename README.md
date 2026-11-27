@@ -16,8 +16,8 @@ La app está pensada para el celular. En una computadora se ve como una columna 
 
 ## Qué hay en la app
 
-- **Empleada:** examen inicial de 7 pantallas, plan del año armado a partir de las respuestas, lección del día en modo manejando (audio) o pasajero (video narrado), examen con 2 vidas y canje de la hora ganada.
-- **Jefe directo:** aprueba o declina canjes con motivo, aprueba planes, valida retos aplicados y ve el avance de sus reportes directos.
+- **Empleada:** el registro se hace una sola vez: 7 preguntas y Rumbo arma el plan del año. El perfil queda guardado en el celular y, desde la segunda visita, la app abre en el inicio: progreso del mes, los tres resultados clave del plan (10/70/20), las 12 competencias y los pendientes. Desde ahí sale la lección del día (audio si maneja, video narrado si va de pasajero), el examen con 2 vidas y el canje de la hora ganada. «Salir y empezar de cero» borra el perfil para repetir el registro en una demo.
+- **Jefe directo:** aprueba o declina canjes con motivo, aprueba planes y valida retos aplicados. Al tocar a un reporte ve su plan de desarrollo ya lleno: objetivo, avance, competencia del mes, las 12 competencias, fortalezas y brechas.
 - **RR. HH.:** tablero con filtros por grupo y área, horas por semana, aprobación por área, top 10, personas en riesgo, configuración del canje y descarga del CSV de 40 empleados.
 - **Inscripción:** fuera de Claude, el botón final abre un [formulario de Google](https://docs.google.com/forms/d/e/1FAIpQLSdJx5g5tdnXqZ2NOGdQEkhcatkej7mVyADdtsaOhz5xX3fsDA/viewform). Las respuestas llegan a la cuenta de Google de quien creó el formulario.
 
@@ -39,7 +39,7 @@ Las versiones D a G salen de una investigación de apps como Brilliant, Headway,
 
 ## Demo
 
-[La demo](https://sara-galvez.github.io/rumbo-prototipo/demo/) se reproduce sola y tiene tres partes cortas: empleada, jefe directo y RR. HH. Las grabaciones están en `demo/videos/` (WebM, 1920x1080). Para volver a grabarlas:
+[La demo](https://sara-galvez.github.io/rumbo-prototipo/demo/) se reproduce sola, en el diseño principal o en cualquiera de los siete (desde la galería, «Ver demo»), y tiene tres partes cortas: empleada, jefe directo y RR. HH. Las grabaciones están en `demo/videos/` (WebM, 1920x1080). Para volver a grabarlas:
 
 ```bash
 python3 -m http.server 8765

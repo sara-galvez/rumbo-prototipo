@@ -20,13 +20,19 @@ header a{color:var(--coral)}
 .v h2{font-size:21px;margin-top:18px;letter-spacing:-.01em}
 .v h2 small{color:var(--coral);font-size:14px;font-weight:600;margin-left:6px}
 .v p{color:var(--soft);font-size:15px;margin-top:4px}
-.v a{display:inline-block;margin-top:8px;color:var(--ink);font-weight:600;font-size:15px}
+.v h2 a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.v h2 a:hover{text-decoration:underline;text-underline-offset:4px}
+.v .acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:12px}
+.v .demo{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.v .demo:hover{background:#000}
+.v .full{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;font-size:15px}
+.v a:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:12px}
 </style>
 </head>
 <body>
 <header>
   <h1>Siete formas de ver Rumbo.</h1>
-  <p>Todas tienen la misma lógica y pasan las mismas 9 pruebas e2e. Cambia la manera de mostrar el progreso, las vidas y la recompensa. Desliza para comparar; cada teléfono se puede usar. <a href="../demo/">Ver la demo</a>.</p>
+  <p>Todas tienen la misma lógica y pasan las mismas 9 pruebas e2e. Cambia la manera de mostrar el progreso, las vidas y la recompensa. Desliza para comparar; cada teléfono se puede usar. Elige un diseño para ver su demo, o <a href="../demo/">ve la demo de la app principal</a>.</p>
 </header>
 <main class="rail" id="rail"></main>
 <script>
@@ -38,7 +44,7 @@ const V=[['a','Pulida','','La identidad original, con menos bordes y sombras sua
 ['e','Pasaporte','Nueva','Cada lección aprobada es un sello. Las vidas son sellos de entrada.'],
 ['f','Lotería','Nueva','La tabla del mes, carta por carta, con frijoles. Neo-brutalismo amable.'],
 ['g','Hora de vuelta','Nueva','El tiempo ganado como un anillo de horas. Editorial y nocturna.']];
-document.getElementById('rail').innerHTML=V.map(([k,n,t,d])=>`<section class="v"><div class="ph"><div><iframe loading="lazy" title="Versión ${n}" src="version-${k}.html"></iframe></div></div><h2>${k.toUpperCase()} · ${n}${t?`<small>${t}</small>`:''}</h2><p>${d}</p><a href="version-${k}.html">Abrir en pantalla completa</a></section>`).join('');
+document.getElementById('rail').innerHTML=V.map(([k,n,t,d])=>`<section class="v"><div class="ph"><div><iframe loading="lazy" title="Versión ${n}" src="version-${k}.html"></iframe></div></div><h2><a href="../demo/?d=empleada&amp;v=${k}">${k.toUpperCase()} · ${n}${t?`<small>${t}</small>`:''}</a></h2><p>${d}</p><div class="acts"><a class="demo" href="../demo/?d=empleada&amp;v=${k}" aria-label="Ver demo del diseño ${k.toUpperCase()}, ${n}">Ver demo</a><a class="full" href="version-${k}.html">Abrir en pantalla completa</a></div></section>`).join('');
 }
 </script>
 </body>

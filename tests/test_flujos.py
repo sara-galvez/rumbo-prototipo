@@ -97,6 +97,9 @@ def examen_inicial(pg: Page, persona: str, destino: str, notas: int, aciertos: l
     tap(pg, "#next")
     expect(pg.locator("h1")).to_have_text("Tu Rumbo")
     auditar(pg, persona, "plan")
+    tap(pg, "#toHome")
+    expect(pg.locator("#go-lesson")).to_be_visible()
+    auditar(pg, persona, "inicio")
 
 
 def examen_leccion(pg: Page, persona: str, fallos: int, abierta: str):
@@ -128,7 +131,7 @@ def test_avanzada_finanzas_a_comercial(page):
     p = "Avanzada (Finanzas → Comercial)"
     examen_inicial(page, p, "Comercial", 5, [True, True], "pasajero", "60",
                    "Cuando armo el modelo de rentabilidad por cliente y lo convierto en una propuesta de precios para ventas.")
-    tap(page, "#toLesson")
+    tap(page, "#go-lesson")
     tap(page, "[data-mode=pasajero]")
     expect(page.locator("#scene")).to_be_visible()
     auditar(page, p, "lección (video)")
@@ -149,7 +152,7 @@ def test_intermedio_mercadeo_manejando(page):
     p = "Intermedio (Finanzas → Mercadeo)"
     examen_inicial(page, p, "Mercadeo", 3, [True, False], "manejando", "90",
                    "Cuando reviso los reportes de ventas y encuentro por qué un cliente bajó.")
-    tap(page, "#toLesson")
+    tap(page, "#go-lesson")
     tap(page, "[data-mode=manejando]")
     expect(page.locator(".drive")).to_be_visible()
     assert "Investigación de mercados" in page.locator("main").inner_text(), "La lección no corresponde al área elegida"
@@ -164,7 +167,7 @@ def test_intermedio_mercadeo_manejando(page):
 def test_necesita_desarrollo_liderazgo(page):
     p = "Necesita mucho desarrollo (Finanzas → Liderazgo)"
     examen_inicial(page, p, "Liderazgo", 4, [False, False], "bus", "120", "No sé, casi todo se me hace largo.")
-    tap(page, "#toLesson")
+    tap(page, "#go-lesson")
     tap(page, "[data-mode=pasajero]")
     ok = examen_leccion(page, p, 2, "")
     assert not ok
@@ -173,9 +176,28 @@ def test_necesita_desarrollo_liderazgo(page):
     expect(page.locator("[data-mode]").first).to_be_visible()
 
 
+def test_registro_solo_una_vez(browser):
+    """Fuera del modo de prueba, el perfil queda guardado y la segunda visita abre el inicio."""
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    pg = ctx.new_page()
+    pg.goto((ROOT / os.environ.get("RUMBO_FILE", "index.html")).as_uri())
+    expect(pg.locator("#start")).to_be_visible()
+    pg.click("#have")
+    expect(pg.locator("#go-lesson")).to_be_visible()
+    pg.reload()
+    expect(pg.locator("#go-lesson")).to_be_visible()
+    assert not pg.locator("#start").count(), "El registro se volvió a mostrar"
+    pg.click("#r-jefe"); pg.click("#r-emp")
+    expect(pg.locator("#go-lesson")).to_be_visible()
+    pg.click("#reset")
+    expect(pg.locator("#start")).to_be_visible()
+    ctx.close()
+
+
 def test_bodega_canje_planta(page):
     p = "Operario de bodega"
     tap(page, "#have")
+    tap(page, "#go-lesson")
     tap(page, "[data-mode=pasajero]")
     assert examen_leccion(page, p, 0, "Lo usaría para revisar cuánto margen deja cada producto de la bodega antes de aceptar un descuento del cliente.")
     tap(page, "[data-grupo=Planta]")
@@ -198,7 +220,9 @@ def test_jefe_aprueba_y_declina(page):
     tap(page, "[data-send='0']")
     tap(page, "[data-ok='3']")
     tap(page, "[data-rd='0']")
-    expect(page.locator(".det")).to_be_visible()
+    expect(page.locator(".jplan")).to_be_visible()
+    auditar(page, p, "plan de un reporte")
+    tap(page, "#back-team")
     assert page.evaluate("window.__rumbo.PEND[0].st") == "no"
 
 

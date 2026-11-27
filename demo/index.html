@@ -27,43 +27,52 @@ p.sub{font-size:clamp(18px,1.8vw,32px);line-height:1.3;color:var(--soft);margin-
 .card h2{font-size:clamp(48px,7vw,128px);font-weight:700;letter-spacing:-.03em}
 .card h2 span{color:var(--coral)}
 .card p{font-size:clamp(18px,1.8vw,30px);color:var(--soft);margin-top:16px;font-weight:500}
+.card p.tag{font-size:clamp(14px,1.1vw,19px);font-weight:600;color:var(--soft);margin-top:28px;letter-spacing:.01em}
+.card p.tag:empty{display:none}
 .card.hide{opacity:0;pointer-events:none}
 .menu{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:6}
 .menu a{font-size:15px;color:var(--ink);text-decoration:none;padding:10px 18px;border-radius:999px;background:#e8e8ed}
 .menu a.on{background:var(--ink);color:#fff}
+.menu a.all{background:transparent;color:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.menu a.all:hover{color:var(--ink)}
 .rec .menu{display:none}
 @media (max-width:900px){.stage{grid-template-columns:1fr;justify-items:center;text-align:center;padding:24px}.phone{transform:scale(.55);margin:-205px 0}.copy{margin-top:20px}}
 </style>
 </head>
 <body>
-<div class="card" id="card"><div><h2 id="ct"></h2><p id="cs"></p></div></div>
+<div class="card" id="card"><div><h2 id="ct"></h2><p id="cs"></p><p class="tag" id="cv"></p></div></div>
 <main class="stage">
   <div class="copy out" id="copy"><p class="eyebrow" id="ey"></p><h1 id="t"></h1><p class="sub" id="s"></p></div>
-  <div class="phone" id="phone"><div class="island"></div><iframe id="app" title="Rumbo" src="../index.html#test"></iframe><div class="tap" id="tap"></div></div>
+  <div class="phone" id="phone"><div class="island"></div><iframe id="app" title="Rumbo"></iframe><div class="tap" id="tap"></div></div>
 </main>
-<nav class="menu"><a href="?d=empleada" id="m-empleada">Empleada</a><a href="?d=jefe" id="m-jefe">Jefe directo</a><a href="?d=rrhh" id="m-rrhh">RR. HH.</a></nav>
+<nav class="menu"><a href="?d=empleada" id="m-empleada">Empleada</a><a href="?d=jefe" id="m-jefe">Jefe directo</a><a href="?d=rrhh" id="m-rrhh">RR. HH.</a><a href="../versiones/" class="all">Todos los diseños</a></nav>
 <script>
 {
 const q=new URLSearchParams(location.search),D=q.get('d')||'empleada';
+const NOMBRES={a:'Pulida',b:'Sendero',c:'Madrugada',d:'Camioneta',e:'Pasaporte',f:'Lotería',g:'Hora de vuelta'};
+const v=(q.get('v')||'').toLowerCase(),V=Object.hasOwn(NOMBRES,v)?v:'';
+const DISENO=V?`Diseño ${V.toUpperCase()} · ${NOMBRES[V]}`:'';
 if(q.has('rec'))document.body.classList.add('rec');
 const m=document.getElementById('m-'+D);if(m)m.classList.add('on');
 const $=id=>document.getElementById(id),wait=ms=>new Promise(r=>setTimeout(r,ms));
+if(V){for(const k of ['empleada','jefe','rrhh'])$('m-'+k).href=`?d=${k}&v=${V}`;document.title=`Rumbo · Demo · ${DISENO}`}
 const F=$('app');let W,doc;
-const ready=()=>new Promise(r=>{const ok=()=>{W=F.contentWindow;doc=F.contentDocument;r()};if(F.contentDocument&&F.contentDocument.readyState=='complete'&&F.contentWindow.__rumbo)ok();else F.addEventListener('load',ok,{once:true})});
+F.src=V?`../versiones/version-${V}.html#test-perfil`:'../index.html#test-perfil';
+const ready=()=>new Promise(r=>{const ok=()=>{if(!F.contentWindow.__rumbo)return false;W=F.contentWindow;doc=F.contentDocument;r();return true};if(F.contentDocument&&F.contentDocument.readyState=='complete'&&ok())return;const on=()=>{if(ok())F.removeEventListener('load',on)};F.addEventListener('load',on)});
 async function say(ey,t,s){const c=$('copy');c.classList.add('out');await wait(450);$('ey').textContent=ey;$('t').textContent=t;$('s').textContent=s||'';c.classList.remove('out')}
-async function card(t,s,hold){$('ct').innerHTML=t;$('cs').textContent=s||'';$('card').classList.remove('hide');await wait(hold||2200)}
+async function card(t,s,hold,tag){$('ct').innerHTML=t;$('cs').textContent=s||'';$('cv').textContent=tag||'';$('card').classList.remove('hide');await wait(hold||2200)}
 const hideCard=()=>$('card').classList.add('hide');
-async function tap(sel,after){const el=doc.querySelector(sel);if(!el)return;el.scrollIntoView({block:'center',behavior:'smooth'});await wait(500);const r=el.getBoundingClientRect(),t=$('tap');t.style.left=(14+r.left+r.width/2)+'px';t.style.top=(52+r.top+r.height/2)+'px';t.classList.remove('go');void t.offsetWidth;t.classList.add('go');await wait(250);el.click();await wait(after??900)}
+async function tap(sel,after){const el=doc.querySelector(sel);if(!el){console.warn('Demo: no encontré',sel);return}el.scrollIntoView({block:'center',behavior:'smooth'});await wait(500);const r=el.getBoundingClientRect(),t=$('tap');t.style.left=(14+r.left+r.width/2)+'px';t.style.top=(52+r.top+r.height/2)+'px';t.classList.remove('go');void t.offsetWidth;t.classList.add('go');await wait(250);el.click();await wait(after??900)}
 async function type(sel,text){const el=doc.querySelector(sel);el.scrollIntoView({block:'center'});el.focus();el.value='';for(const ch of text){el.value+=ch;el.dispatchEvent(new Event('input',{bubbles:true}));await wait(38)}await wait(400)}
-async function scrollTo(sel){const el=doc.querySelector(sel);if(el)el.scrollIntoView({block:'start',behavior:'smooth'});await wait(1100)}
+async function scrollTo(sel){const el=doc.querySelector(sel);if(!el)console.warn('Demo: no encontré',sel);else el.scrollIntoView({block:'start',behavior:'smooth'});await wait(1100)}
 const h3=txt=>[...doc.querySelectorAll('h3')].find(h=>h.textContent.includes(txt));
 async function scrollH3(txt){const h=h3(txt);if(h)h.scrollIntoView({block:'start',behavior:'smooth'});await wait(1100)}
 
 const DEMOS={
 async empleada(){
-  await card('Rumbo<span>.</span>','Tu plan de desarrollo, en el camino al trabajo.');hideCard();
-  await say('Para quien viaja','Tu plan de desarrollo, en el camino.','Rumbo arma tu plan del año y te da una lección para cada trayecto.');await wait(2600);
-  await tap('#have',600);await say('Paso a paso','Una lección por trayecto.','Cada lección aprobada abre la siguiente.');await wait(2600);
+  await card('Rumbo<span>.</span>','Tu plan de desarrollo, en el camino al trabajo.',2200,DISENO);hideCard();
+  await say('Para quien viaja','Tu plan, siempre a la vista.','Tu avance y tu plan de desarrollo del año, en la pantalla de inicio.');await wait(2800);
+  await tap('#go-lesson',600);await say('Paso a paso','Una lección por trayecto.','Cada lección aprobada abre la siguiente.');await wait(2600);
   await tap('[data-mode=manejando]',500);await say('Si manejas','Solo escuchas.','Pantalla oscura, un botón. Rumbo te va hablando.');await wait(2800);
   await tap('#noon',900);await say('Antes del mediodía','Cinco preguntas. Dos vidas.','Una pregunta por pantalla, como un juego.');
   const S=W.__rumbo.S;for(let i=0;i<4;i++){await tap(`[data-pick='${S.exam.mc[i].c}']`,350);await tap('#check',i==0?1300:500);await tap('#cont',350)}
@@ -73,17 +82,18 @@ async empleada(){
   await card('Una hora menos de tráfico<span>.</span>','Una competencia más en tu plan.',2600);
 },
 async jefe(){
-  await card('Rumbo<span>.</span>','Para quien lidera un equipo.');hideCard();
+  await card('Rumbo<span>.</span>','Para quien lidera un equipo.',2200,DISENO);hideCard();
   W.document.getElementById('r-jefe').click();await wait(500);
   await say('Jefe directo','Tu equipo, en una pantalla.','Rumbo te avisa qué espera tu visto bueno.');await wait(2600);
   await tap('#team',800);await say('Canjes','Aprueba la hora de tu gente.','');await tap("[data-ok='0']",1800);
   await say('Con criterio','O declínala con un motivo.','La persona ve por qué.');await tap("[data-no='1']",500);await type('#why','Hoy cerramos planilla');await tap("[data-send='1']",1800);
   await say('Lo que aplicaron','Valida el reto del mes.','El 70 % del aprendizaje pasa en el trabajo.');await scrollH3('Retos');await tap("[data-ok='4']",1800);
-  await say('Seguimiento','Y mira cómo va cada quien.','Solo ves a tus reportes directos.');await scrollH3('Cómo van');await tap("[data-rd='0']",2600);
+  await say('Seguimiento','Y mira cómo va cada quien.','Solo ves a tus reportes directos.');await scrollH3('Cómo van');await tap("[data-rd='0']",900);
+  await say('Planes','Y el plan de cada quien, ya lleno.','Lo que Andrea quiere aprender este año, y cómo va.');await scrollTo('.jplan');await wait(2600);
   await card('Tu gente crece<span>.</span>','Y tú también tienes tu plan.',2600);
 },
 async rrhh(){
-  await card('Rumbo<span>.</span>','Para Recursos Humanos.');hideCard();
+  await card('Rumbo<span>.</span>','Para Recursos Humanos.',2200,DISENO);hideCard();
   W.document.getElementById('r-rh').click();await wait(500);await tap('#dash',600);
   await say('RR. HH.','Toda la empresa, de un vistazo.','Horas de plan, exámenes aprobados y personas activas.');await wait(2800);
   await say('Filtros','Planta u oficina. Por área.','');await tap('[data-fg=Planta]',1200);await tap('[data-fg=Todos]',600);

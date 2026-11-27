@@ -68,7 +68,7 @@ textarea{min-height:110px;resize:vertical}
 .list{margin:6px 0 0;padding:0;list-style:none}.list li{padding:6px 0;border-bottom:1px solid var(--line)}.list li:last-child{border:0}
 .months{display:grid;gap:6px;margin-top:8px}
 .mo{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:8px;border-radius:12px}
-.mo b{font:800 13px Nunito,system-ui,sans-serif;color:var(--soft);padding-top:2px}.mo.now{background:var(--tint)}.mo small{display:block;color:var(--soft);font-size:13px}
+.mo b{font:800 13px Nunito,system-ui,sans-serif;color:var(--soft);padding-top:2px}.mo.now{background:var(--tint)}.mo.done strong{color:var(--mint2)}.mo small{display:block;color:var(--soft);font-size:13px}
 .path{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;position:relative}
 .path:before{content:"";position:absolute;left:18px;right:18px;top:50%;height:6px;margin-top:-3px;background:var(--line);border-radius:6px}
 .stop{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 14px Nunito,system-ui,sans-serif;background:var(--card);border:3px solid var(--line);color:var(--soft)}
@@ -301,11 +301,11 @@ const KR3=d=>['Aprobar 12 competencias con nota promedio de 80 % o más','Comple
 const ANDREA={nombre:'Andrea',area:'Finanzas',destino:'Comercial',
   donde:'Analista de finanzas con 3 años en la empresa. Disfrutas armar análisis de rentabilidad por cliente; te cuesta presentar frente a otras áreas.',
   meta:'Pasar a un puesto comercial júnior en noviembre de 2027.',
-  fortalezas:['Dominas Excel y los números del negocio','Entiendes costos y rentabilidad','Eres ordenada con los plazos'],
+  fortalezas:['Dominio de Excel y de los números del negocio','Conocimiento de costos y rentabilidad','Orden con los plazos'],
   brechas:['Negociar con clientes','Presentar a públicos no financieros','Leer el mercado y la competencia'],
   okr:{objetivo:'Estar lista para un puesto comercial júnior en noviembre de 2027',krs:KR3('el área comercial')},
   comps:COMP.Comercial.map((n,i)=>({nombre:n,por:i==0?'Es el puente entre lo que ya sabes de finanzas y el área comercial.':''})),
-  mesActual:0,leccion:7,hechas:6};
+  mesActual:0,leccion:7,hechas:6,retos:0,mentor:1};
 const CARLOS={nombre:'Carlos',area:'Finanzas',destino:'Liderazgo',donde:'Jefe de finanzas con 6 reportes directos.',meta:'Llegar a jefatura regional de finanzas en 2027.',fortalezas:['Conoce el negocio de punta a punta'],brechas:['Delegar','Dar feedback'],okr:{objetivo:'Estar listo para una jefatura regional en noviembre de 2027',krs:KR3('dirección financiera')},comps:COMP.Liderazgo.map(n=>({nombre:n,por:''})),mesActual:0,leccion:2,hechas:1};
 const LUCIA={nombre:'Lucía',area:'RR. HH.',destino:'Liderazgo',donde:'Gerente de RR. HH.; aprueba el programa.',meta:'Llevar a su equipo a conversaciones de desarrollo mensuales.',fortalezas:['Conoce a la gente de planta y oficina'],brechas:['Coaching','Indicadores de personas'],okr:{objetivo:'Que cada persona de su equipo tenga una conversación de desarrollo al mes',krs:KR3('liderazgo')},comps:COMP.Liderazgo.map(n=>({nombre:n,por:''})),mesActual:0,leccion:4,hechas:3};
 const PERSONAS={emp:ANDREA,jefe:CARLOS,rh:LUCIA};
@@ -320,7 +320,7 @@ const REP=[0,2,10,13,17,19];
 const EMP=FN.map((f,i)=>{
   let [area,grupo]=AREAS[Math.floor(rnd()*AREAS.length)];
   if(REP.includes(i))[area,grupo]=['Finanzas','Oficina'];if(i==5)[area,grupo]=['Finanzas','Oficina'];if(i==6)[area,grupo]=['RR. HH.','Oficina'];
-  const destino=i==0?'Comercial':i==5||i==6?'Liderazgo':DEST[Math.floor(rnd()*4)];
+  const destino=i==0?'Comercial':i==5||i==6?'Liderazgo':DEST[Math.floor(rnd()*4)];const m=i==0?0:i%4;
   let hechas=i==0?6:i==6?3:i==5?1:Math.floor(rnd()*9);
   let reprob=i<7?(i==10?2:0):rnd()<.12?3:rnd()<.18?2:rnd()<.3?1:0;
   if(i==10)reprob=2;
@@ -328,7 +328,7 @@ const EMP=FN.map((f,i)=>{
   const aprob=hechas;const canj=grupo=='Planta'?0:Math.floor(rnd()*(aprob+1));
   const nota=aprob?Math.round(78+rnd()*22):0;
   const w=[0,0,0,0];let left=aprob;for(let k=0;k<4&&left>0;k++){w[k]=Math.min(2,left);left-=w[k]}
-  return {nombre:f+' '+LN[Math.floor(rnd()*LN.length)],area,grupo,destino,comp:COMP[destino][0],hechas,aprob,canj,guard:aprob-canj,reprob,nota,w,racha:Math.floor(rnd()*12),
+  return {nombre:f+' '+LN[Math.floor(rnd()*LN.length)],area,grupo,destino,m,comp:COMP[destino][m],hechas,aprob,canj,guard:aprob-canj,reprob,nota,w,racha:Math.floor(rnd()*12),
     estado:reprob>=3?'Fuera':reprob==2?'En riesgo':'Al día'};
 });
 EMP[0].nombre='Andrea Morales';EMP[0].nota=92;EMP[0].racha=5;EMP[5].nombre='Carlos Méndez';EMP[6].nombre='Lucía Gálvez';
@@ -340,11 +340,18 @@ const TL={canje:'Canjes de horas',plan:'Planes por aprobar',reto:'Retos aplicado
 const AL={canje:['Aprobar','Declinar'],plan:['Aprobar','Pedir cambios'],reto:['Validar','No cumplido']};
 const DONE={canje:['Aprobado','Declinado'],plan:['Aprobado','Cambios pedidos'],reto:['Validado','No cumplido']};
 
+/* ---------- perfil: se arma una sola vez en el registro ---------- */
+const HASH=location.hash,TEST=HASH.startsWith('#test'),KEY='rumbo-perfil-v1';
+function loadPerfil(){if(TEST)return HASH.includes('perfil')?fresh(ANDREA):null;try{const j=localStorage.getItem(KEY);return j?JSON.parse(j):null}catch(e){return null}}
+function savePerfil(){if(TEST||S.role!='emp'||!S.emp)return;try{localStorage.setItem(KEY,JSON.stringify(S.emp))}catch(e){}}
+function clearPerfil(){try{localStorage.removeItem(KEY)}catch(e){}}
+
 /* ---------- estado ---------- */
-const S={role:'emp',scr:'portada',p:fresh(ANDREA),nuevo:true,dq:0,ans:{tiempo:'',area:'Finanzas',anios:'3',destino:'',otro:'',self:{},caso:[],viaje:'',min:''},
+const S={role:'emp',scr:'portada',p:fresh(ANDREA),emp:null,perfil:false,rp:null,dq:0,ans:{tiempo:'',area:'Finanzas',anios:'3',destino:'',otro:'',self:{},caso:[],viaje:'',min:''},
   caso:null,lesson:null,mode:null,exam:null,ei:0,sel:null,lives:2,checked:null,wrong:0,abierta:'',abFb:'',grading:false,
   resu:null,grupo:'Oficina',canje:null,cfg:{ofSalir:true,ofGuardar:true,plGuardar:true,plExtra:false},
   banco:4,racha:5,sent:false,count:null,busy:false,err:'',fG:'Todos',fA:'Todas',met:'apr',wk:2,det:null,rDet:null,why:null};
+S.emp=loadPerfil();S.perfil=!!S.emp;if(S.emp)S.p=S.emp;
 const go=scr=>{S.scr=scr;S.err='';window.scrollTo(0,0);render()};
 
 /* ---------- respaldo ---------- */
@@ -413,12 +420,38 @@ const heart=on=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 
 const top=()=>`<div class="top"><div class="logo">Rumbo</div><div style="display:flex;gap:6px"><span class="chip c">Racha: ${S.racha} días</span><span class="chip m">${S.banco} de 8 h</span></div></div>`;
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 
+function pathHTML(p){const n=p.leccion;
+  const stops=[1,2,3,4,5,6,7,8].map(i=>`<div class="stop ${i<n?'done':i==n?'now':''}" aria-label="Lección ${i}">${i<n?'✓':i>n?ICON.lock:i}</div>`).join('');
+  const zz=[0,36,56,36,0,-36,-56,-36];
+  const vFrom=Math.max(1,Math.min(n-2,4)),vTo=Math.min(8,vFrom+4);
+  const vpath=`<div class="vpath">${vFrom>1?`<span class="chip m">${vFrom-1} lecciones aprobadas antes</span>`:''}${[1,2,3,4,5,6,7,8].filter(i=>i>=vFrom&&i<=vTo).map(i=>`<div class="vnode ${i<n?'done':i==n?'now':'lock'}" style="transform:translateX(${zz[i-1]}px)" aria-label="Lección ${i}"><span class="vi">${i<n?'✓':i>n?ICON.lock:i}</span><span class="vl">${i<n?'✓ ':''}Parada ${i}${i==n?' · Hoy':''}</span>${i==n?'<span class="tag">Hoy</span>':''}</div>`).join('')}</div>`;
+  const UI=document.documentElement.dataset.ui,CARTAS=['La Ruta','El Tráfico','La Junta','La Jefa','El Cliente','La Meta','El Café','La Hora'];
+  const grid8=`<div class="grid8">${[1,2,3,4,5,6,7,8].map(i=>{const st=i<n?'done':i==n?'now':'lock';return UI=='e'?`<div class="g8 ${st}"><b>${i<n?'VISA':i==n?'HOY':'·'}</b><small>${i<n?'L'+i+' · '+String(now.getDate()-(n-i)*3).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0'):'Lección '+i}</small></div>`:`<div class="g8 ${st}"><b>${i<=n?CARTAS[i-1]:i}</b><small>${i<n?'':i==n?'Hoy':''}</small></div>`}).join('')}</div>`;
+  const C=2*Math.PI*84,seg=C/8;
+  const ring8=`<div class="ring8"><svg viewBox="0 0 210 210" aria-label="Lección ${n} de 8">${[0,1,2,3,4,5,6,7].map(k=>`<circle cx="105" cy="105" r="84" fill="none" stroke="${k+1<n?'#B9B4FF':k+1==n?'#FF6B4A':'#2A3260'}" stroke-width="18" stroke-dasharray="${seg-6} ${C-seg+6}" stroke-dashoffset="${-k*seg}" transform="rotate(-90 105 105)"/>`).join('')}<text x="105" y="104" text-anchor="middle" font-family="Instrument Serif,serif" font-size="44" fill="#F2EFE8">${n-1}/8</text><text x="105" y="132" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="14" fill="#B9B4FF">horas de este mes</text></svg></div>`;
+  return `<div class="path">${stops}</div>${vpath}${grid8}${ring8}`}
+function months(P){return `<div class="months">${P.comps.map((c,i)=>{const d=new Date(now.getFullYear(),now.getMonth()-P.mesActual+i,1),cl=i<P.mesActual?'done':i==P.mesActual?'now':'';return `<div class="mo ${cl}"><b>${MESES[d.getMonth()]}</b><div><strong>${esc(c.nombre)}</strong>${i==P.mesActual?`<small>${P.hechas} de 8 lecciones</small>`:i<P.mesActual?'<small>Aprobada</small>':(c.por?`<small>${esc(c.por)}</small>`:'')}</div></div>`}).join('')}</div>`}
+function kr(label,txt,f){const v=Math.round(Math.min(1,f)*100);return `<div class="kr"><div class="row" style="border:0;padding:8px 0 4px"><div>${label}<small>${txt}</small></div><b>${v} %</b></div><div class="bar" style="height:10px"><i style="width:${v}%"></i></div></div>`}
+function krs(P){const c=P.mesActual+P.hechas/8;return kr('Lecciones · 10 %',`${Math.floor(c)} de 12 competencias aprobadas`,c/12)+kr('Retos aplicados · 70 %',`${P.retos||0} de 12 validados por el jefe`,(P.retos||0)/12)+kr('Mentoría · 20 %',`${P.mentor||0} de 4 conversaciones`,(P.mentor||0)/4)}
+function planDe(i){const e=EMP[i];if(i==0&&S.emp)return {...S.emp,nota:e.nota};if(i==0)return {...fresh(ANDREA),nota:e.nota};
+  const d=new Date(now.getFullYear()+1,now.getMonth()-e.m,1);
+  return {nombre:e.nombre,area:e.area,destino:e.destino,comps:COMP[e.destino].map(n=>({nombre:n,por:''})),mesActual:e.m,hechas:e.aprob,retos:e.m,mentor:Math.min(4,Math.ceil(e.m/2)),nota:e.nota,
+    okr:{objetivo:'Preparación para un rol de '+e.destino+' en '+MESES[d.getMonth()]+' de '+d.getFullYear()},fortalezas:['Conoce bien el área de '+e.area,e.nota>=90?'Aprueba con notas altas':'Constante con sus lecciones'],brechas:SELF[e.destino].slice(1,3)}}
+const MES_NOMBRE=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 /* ---------- vistas ---------- */
 const VIEWS={
-portada(){const p=S.p;return top()+`<section class="hero fade"><h1>${saludo()}, ${esc(p.nombre)}.</h1><p>Tu plan de desarrollo ya no se queda en el papel. Lo avanzas en el camino y te devuelve tiempo.</p>${ROUTE}</section>
-  <button class="btn" id="start">Empezar mi hora de camino</button>
+portada(){return `<div class="top"><div class="logo">Rumbo</div><span class="chip">Registro</span></div><section class="hero fade"><h1>Te damos la bienvenida a Rumbo.</h1><p>Antes de tu primera lección armamos tu plan del año: 7 preguntas, unos 3 minutos. Solo se hace una vez.</p>${ROUTE}</section>
+  <button class="btn" id="start">Crear mi plan</button>
   <p class="quote">«No le molesta ir a la oficina; le molesta el trayecto.»<b>Entrevista simulada a una asistente administrativa de Mixco (Día 3)</b></p>
-  <button class="link" id="have">Ya tengo mi plan: ir a mi lección</button>`},
+  <button class="link" id="have">Entrar con el perfil de ejemplo (Andrea)</button>`},
+home(){const p=S.p,c=p.comps[p.mesActual],n=p.leccion,pl=PEND.find(x=>x.t=='plan');
+  return top()+`<h1 class="fade">${saludo()}, ${esc(p.nombre)}.</h1><p class="hint" style="margin-top:6px">Hoy toca la lección ${n} de 8 de ${esc(c.nombre)}.</p>
+  <div class="card lessonCard"><p class="step">Competencia de ${MES_NOMBRE[now.getMonth()]} · ${esc(p.area)} hacia ${esc(p.destino)}</p><h2>${esc(c.nombre)}</h2>${pathHTML(p)}<button class="btn" id="go-lesson">Empezar mi hora de camino</button></div>
+  <div class="kpis"><div class="kpi"><b>${S.racha}</b><span>días de racha</span></div><div class="kpi"><b>${S.banco} h</b><span>guardadas · vencen el ${vence}</span></div></div>
+  <div class="card"><div class="top" style="margin:0"><h3>Tu plan del año</h3><span class="chip ${pl&&pl.st=='ok'?'m':''}">${pl&&pl.st=='ok'?'Aprobado':'Por aprobar'}</span></div><p style="font-weight:800;margin:6px 0 2px">${esc(p.okr.objetivo)}</p>${krs(p)}</div>
+  <div class="card"><h3>Tus 12 competencias</h3>${months(p)}<button class="link" id="plan-full">Ver mi plan completo</button></div>
+  <div class="card"><h3>Pendientes</h3><ul class="list"><li>Lección ${n}: hoy en el camino</li><li>Reto aplicado de ${MES_NOMBRE[now.getMonth()]}: ${esc(S.lesson?.reto||fb(p.destino,'lesson').reto)}</li>${(p.mentor||0)<4?'<li>Agendar tu próxima conversación con tu mentor</li>':''}</ul></div>
+  <button class="link" id="reset">Salir y empezar de cero (borra tu perfil en este celular)</button>`},
 diag(){const a=S.ans,q=S.dq,T=7;let body='';
   if(q==0)body=`<h2>¿Qué parte de tu trabajo te hace perder la noción del tiempo?</h2><p class="hint">Escribe con tus palabras. No hay respuesta correcta.</p><textarea id="f-tiempo" aria-label="Tu respuesta">${esc(a.tiempo)}</textarea><button class="ex" id="ex0">Usar respuesta de ejemplo</button>`;
   if(q==1)body=`<h2>¿En qué área trabajas y desde hace cuánto?</h2><label for="f-area">Área</label><select id="f-area">${['Finanzas','Mercadeo','Comercial','RR. HH.','TI','Servicio al cliente','Bodega','Producción'].map(x=>`<option ${x==a.area?'selected':''}>${x}</option>`).join('')}</select><label for="f-anios">Años en la empresa</label><input id="f-anios" type="number" inputmode="numeric" min="0" max="45" value="${esc(a.anios)}">`;
@@ -429,27 +462,20 @@ diag(){const a=S.ans,q=S.dq,T=7;let body='';
   if(q==6)body=`<h2>¿Cómo viajas a la oficina?</h2><div class="opts">${[['manejando','Manejando'],['pasajero','De pasajero (Uber, carro de alguien)'],['bus','En bus o transporte de la empresa']].map(([k,t])=>`<button class="opt ${a.viaje==k?'on':''}" data-viaje="${k}">${t}</button>`).join('')}</div><label for="f-min">Minutos por trayecto</label><input id="f-min" type="number" inputmode="numeric" min="5" max="240" value="${esc(a.min)}" placeholder="Por ejemplo, 90">`;
   return `<div class="step">Pregunta ${q+1} de ${T}</div><div class="bar"><i style="width:${(q+1)/T*100}%"></i></div><div class="card fade">${body}</div>${S.err?`<p class="err">${esc(S.err)}</p>`:''}<button class="btn i" id="next">${q==T-1?'Armar mi plan':'Siguiente'}</button>${q>0?'<button class="link" id="back">Volver</button>':''}`},
 plan(){if(S.busy)return `<div class="load"><div class="spin"></div>Rumbo está leyendo tus respuestas y armando tu plan del año…</div>`;
-  const p=S.p;return `<span class="chip m">Enviado a tu jefe directo para aprobar</span><h1 style="margin-top:10px">Tu Rumbo</h1>
+  const p=S.p,pl=PEND.find(x=>x.t=='plan');return `<span class="chip m">${pl&&pl.st=='ok'?'Aprobado por tu jefe directo':'Enviado a tu jefe directo para aprobar'}</span><h1 style="margin-top:10px">Tu Rumbo</h1>
   <div class="card"><h3>Dónde estás</h3><p class="hint">${esc(p.donde)}</p><h3 style="margin-top:12px">A dónde vas</h3><p class="hint">${esc(p.meta)}</p></div>
   <div class="card"><h3>Objetivo del año</h3><p style="font-weight:800;margin:6px 0">${esc(p.okr.objetivo)}</p><ul class="list">${p.okr.krs.map((k,i)=>`<li><b>${['10 %','70 %','20 %'][i]||''}</b> · ${esc(k)}</li>`).join('')}</ul><p class="note">10 %: lecciones en la app. 70 %: retos en tu trabajo. 20 %: aprender de un mentor.</p></div>
   <div class="card"><h3>Fortalezas</h3><ul class="list">${p.fortalezas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3 style="margin-top:12px">Brechas por cerrar</h3><ul class="list">${p.brechas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
-  <div class="card"><h3>12 competencias, una por mes</h3><div class="months">${p.comps.map((c,i)=>{const d=new Date(now.getFullYear(),now.getMonth()+i,1);return `<div class="mo ${i==0?'now':''}"><b>${MESES[d.getMonth()]}</b><div><strong>${esc(c.nombre)}</strong>${c.por?`<small>${esc(c.por)}</small>`:''}</div></div>`}).join('')}</div></div>
-  <button class="btn" id="toLesson">Ir a mi lección de hoy</button>`},
+  <div class="card"><h3>12 competencias, una por mes</h3>${months(p)}</div>
+  <button class="btn" id="toHome">${S.fromSignup?'Ir a mi inicio':'Volver a mi inicio'}</button>`},
 leccion(){const p=S.p,c=p.comps[p.mesActual],n=p.leccion;
-  const stops=[1,2,3,4,5,6,7,8].map(i=>`<div class="stop ${i<n?'done':i==n?'now':''}" aria-label="Lección ${i}">${i<n?'✓':i>n?ICON.lock:i}</div>`).join('');
   let pane='';
   if(S.busy)pane=`<div class="load"><div class="spin"></div>Rumbo está grabando tu lección de hoy…</div>`;
   else if(S.mode=='manejando')pane=`<div class="drive fade"><h3 style="color:#fff">Modo manejando</h3><p>No mires la pantalla. Rumbo te va hablando.</p><button class="big" id="play" aria-label="Reproducir o pausar">${ICON.play}</button><p id="say" style="min-height:24px">Toca una vez y sigue la vía.</p></div>`;
   else if(S.mode=='pasajero'){const e=S.lesson.escenas;pane=`<div class="scene fade" id="scene"><span class="o"></span><span class="o2"></span><span class="n" id="sn">Escena 1 de ${e.length}</span><h3 id="st">${esc(e[0].t)}</h3><p id="sd">${esc(e[0].d)}</p></div><button class="btn i" id="play">Ver lección narrada</button>`}
   else pane=`<h3 style="margin:14px 0 8px">¿Cómo vas hoy?</h3><div class="modes"><button class="mode" data-mode="manejando">${ICON.car}Voy manejando<small>Solo audio, tipo podcast</small></button><button class="mode" data-mode="pasajero">${ICON.bus}Voy de pasajero<small>Video narrado</small></button></div>`;
-  const zz=[0,36,56,36,0,-36,-56,-36];
-  const vFrom=Math.max(1,Math.min(n-2,4)),vTo=Math.min(8,vFrom+4);
-  const vpath=`<div class="vpath">${vFrom>1?`<span class="chip m">${vFrom-1} lecciones aprobadas antes</span>`:''}${[1,2,3,4,5,6,7,8].filter(i=>i>=vFrom&&i<=vTo).map(i=>`<div class="vnode ${i<n?'done':i==n?'now':'lock'}" style="transform:translateX(${zz[i-1]}px)" aria-label="Lección ${i}"><span class="vi">${i<n?'✓':i>n?ICON.lock:i}</span><span class="vl">${i<n?'✓ ':''}Parada ${i}${i==n?' · Hoy':''}</span>${i==n?'<span class="tag">Hoy</span>':''}</div>`).join('')}</div>`;
-  const UI=document.documentElement.dataset.ui,CARTAS=['La Ruta','El Tráfico','La Junta','La Jefa','El Cliente','La Meta','El Café','La Hora'];
-  const grid8=`<div class="grid8">${[1,2,3,4,5,6,7,8].map(i=>{const st=i<n?'done':i==n?'now':'lock';return UI=='e'?`<div class="g8 ${st}"><b>${i<n?'VISA':i==n?'HOY':'·'}</b><small>${i<n?'L'+i+' · '+String(now.getDate()-(n-i)*3).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0'):'Lección '+i}</small></div>`:`<div class="g8 ${st}"><b>${i<=n?CARTAS[i-1]:i}</b><small>${i<n?'':i==n?'Hoy':''}</small></div>`}).join('')}</div>`;
-  const C=2*Math.PI*84,seg=C/8;
-  const ring8=`<div class="ring8"><svg viewBox="0 0 210 210" aria-label="Lección ${n} de 8">${[0,1,2,3,4,5,6,7].map(k=>`<circle cx="105" cy="105" r="84" fill="none" stroke="${k+1<n?'#B9B4FF':k+1==n?'#FF6B4A':'#2A3260'}" stroke-width="18" stroke-dasharray="${seg-6} ${C-seg+6}" stroke-dashoffset="${-k*seg}" transform="rotate(-90 105 105)"/>`).join('')}<text x="105" y="104" text-anchor="middle" font-family="Instrument Serif,serif" font-size="44" fill="#F2EFE8">${n-1}/8</text><text x="105" y="132" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="14" fill="#B9B4FF">horas de este mes</text></svg></div>`;
-  return top()+`<div class="card lessonCard"><p class="step">Competencia de ${MESES[now.getMonth()]} · ${esc(p.area)} hacia ${esc(p.destino)}</p><h2>${esc(c.nombre)}</h2><div class="path">${stops}</div>${vpath}${grid8}${ring8}<p class="hint">Lección ${n} de 8 · ${p.hechas} aprobadas · la siguiente se abre al aprobar esta</p></div>
+
+  return top()+`<button class="link" id="home">← Volver a mi inicio</button><div class="card lessonCard"><p class="step">Competencia de ${MESES[now.getMonth()]} · ${esc(p.area)} hacia ${esc(p.destino)}</p><h2>${esc(c.nombre)}</h2>${pathHTML(p)}<p class="hint">Lección ${n} de 8 · ${p.hechas} aprobadas · la siguiente se abre al aprobar esta</p></div>
   ${S.lesson&&!S.busy?`<p style="font-weight:800">Hoy: ${esc(S.lesson.titulo)}</p>`:''}${pane}
   <div class="card"><h3>Pendientes</h3><ul class="list"><li>Examen de esta lección: se libera antes del mediodía</li><li>Reto aplicado de ${MESES[now.getMonth()]}: ${esc(S.lesson?.reto||fb(p.destino,'lesson').reto)}</li><li>Lecciones ${n<8?n+1+' a 8':'8'} de ${esc(c.nombre)}</li><li>Horas guardadas vencen el ${vence}</li></ul></div>
   ${S.lesson?'<button class="btn m" id="noon">Simular: ya es mediodía</button>':''}`},
@@ -473,7 +499,7 @@ resultado(){const r=S.resu;if(!r)return '<div class="load"><div class="spin"></d
   <div class="opts">${opts.filter(Boolean).map(([k,t,s])=>`<button class="opt ${S.canje==k?'on':''}" data-canje="${k}">${t}<br><small style="font-weight:600;color:var(--soft)">${s}</small></button>`).join('')||'<p class="hint">RR. HH. no activó opciones de canje para este grupo.</p>'}</div>
   ${S.canje?`<p class="chip m" style="margin-top:10px">${S.canje=='salir'?'Enviado a tu jefe directo para aprobar':S.canje=='extra'?'Enviado a tu jefe directo y a planilla':'Guardada en tu banco de horas'}</p>`:''}
   <div class="card"><h3>Tu objetivo del año</h3><p class="hint">${esc(S.p.okr.objetivo)}</p><p class="step" style="margin-top:10px">${esc(S.p.comps[S.p.mesActual].nombre)}: ${S.p.hechas} de 8 lecciones</p><div class="bar"><i style="width:${S.p.hechas/8*100}%"></i></div><p class="step" style="margin-top:10px">Plan del año: competencia ${S.p.mesActual+1} de 12</p><div class="bar"><i style="width:${(S.p.mesActual+S.p.hechas/8)/12*100}%"></i></div></div>
-  <button class="btn" id="toForm">${S.role=='emp'?'Quiero entrar a Rumbo':'Volver a mi inicio'}</button>`},
+  <button class="btn" id="toHome">Volver a mi inicio</button>${S.role=='emp'?'<button class="link" id="toForm">¿Quieres Rumbo en tu empresa? Déjanos tus datos</button>':''}`},
 interes(){const rh=S.role=='rh';
   if(S.sent)return `<div class="win fade"><h1>${rh?'Anotamos tu piloto.':'Quedaste inscrita.'}</h1><p class="hint" style="margin-top:8px">${rh?'Es un prototipo de clase: nadie te va a contactar. Tu respuesta cuenta para medir el interés.':'Participar es voluntario. Es un prototipo de clase: tu respuesta cuenta para medir el interés.'}</p></div>${countBox()}<button class="btn g" id="restart">Volver al inicio</button>`;
   if(!(db&&S.canWrite))return `<h1>${rh?'Prueba Rumbo un mes con tu equipo':'¿Quieres entrar a Rumbo?'}</h1><p class="hint" style="margin-top:6px">${rh?'Sin costo ni compromiso en este prototipo.':'Nadie está obligado. Entras si quieres decidir más sobre tu tiempo y salir del tráfico de la tarde.'}</p>
@@ -490,7 +516,15 @@ jefeEquipo(){const R=REP.map(i=>({...EMP[i],i}));
   const grp=['canje','plan','reto'].map(t=>{const L=PEND.filter(p=>p.t==t);return `<div class="card"><h3>${TL[t]}</h3>${L.map(p=>{const k=PEND.indexOf(p),e=EMP[p.i];return `<div class="req"><div class="row" style="border:0;padding:0"><div>${esc(e.nombre)}<small>${esc(p.q)}</small></div>${p.st?`<span class="chip ${p.st=='ok'?'m':'c'}">${DONE[t][p.st=='ok'?0:1]}</span>`:`<div class="acts"><button class="mini" data-ok="${k}">${AL[t][0]}</button><button class="mini no" data-no="${k}">${AL[t][1]}</button></div>`}</div>
     ${S.why===k?`<div class="why"><input id="why" placeholder="Motivo en una línea" aria-label="Motivo"><button class="mini no" data-send="${k}">Enviar</button></div>`:''}${p.st=='no'&&p.m?`<p class="note">Motivo: ${esc(p.m)}</p>`:''}</div>`}).join('')}</div>`}).join('');
   return `<div class="lock">${ICON.lock} Solo ves a tus reportes directos</div><h1>Tu equipo</h1><p class="hint" style="margin-top:4px">Aprueba, valida y dales seguimiento. Tú también tienes tu propio plan.</p>${grp}
-  <div class="card"><h3>Cómo van este mes</h3><p class="hint">Toca a una persona para ver su detalle.</p>${R.map(e=>`<button class="row" data-rd="${e.i}" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer"><div style="flex:1">${esc(e.nombre)}<small>${esc(e.comp)} · ${e.aprob} de 8</small><div class="bar" style="height:10px;margin-top:6px"><i style="width:${e.aprob/8*100}%;${e.estado!='Al día'?'background:var(--coral)':''}"></i></div></div><span class="chip ${e.estado=='Al día'?'m':'c'}">${e.estado}</span></button>${S.rDet===e.i?detail(e):''}`).join('')}</div>`},
+  <div class="card"><h3>Cómo van este mes</h3><p class="hint">Toca a una persona para ver su plan de desarrollo.</p>${R.map(e=>`<button class="row" data-rd="${e.i}" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer"><div style="flex:1">${esc(e.nombre)}<small>${esc(e.comp)} · ${e.aprob} de 8</small><div class="bar" style="height:10px;margin-top:6px"><i style="width:${e.aprob/8*100}%;${e.estado!='Al día'?'background:var(--coral)':''}"></i></div></div><span class="chip ${e.estado=='Al día'?'m':'c'}">${e.estado}</span></button>`).join('')}</div>`},
+jefePlan(){const e=EMP[S.rp],P=planDe(S.rp),pl=PEND.find(x=>x.t=='plan'&&x.i==S.rp),rt=PEND.find(x=>x.t=='reto'&&x.i==S.rp),c=P.comps[P.mesActual];
+  const est=pl?(pl.st=='ok'?'Plan aprobado':pl.st=='no'?'Cambios pedidos':'Plan por aprobar'):'Plan aprobado';
+  const reto=rt?(rt.st=='ok'?'validado':rt.st=='no'?'no cumplido':'por validar'):(P.mesActual?'al día':'pendiente');
+  return `<button class="link" id="back-team">← Tu equipo</button><div class="jplan fade"><div class="lock">${ICON.lock} Plan de un reporte directo</div><h1>${esc(e.nombre)}</h1><p class="hint" style="margin-top:4px">${esc(e.area)} hacia ${esc(e.destino)} · <span class="chip ${est=='Plan aprobado'?'m':'c'}">${est}</span></p>
+  <div class="card"><h3>Objetivo del año</h3><p style="font-weight:800;margin:6px 0 2px">${esc(P.okr.objetivo)}</p>${krs(P)}</div>
+  <div class="card"><h3>Este mes: ${esc(c.nombre)}</h3><p class="hint">${P.hechas} de 8 lecciones · nota promedio ${P.nota||'sin nota'} · reto del mes ${reto}</p><div class="bar" style="margin-top:8px"><i style="width:${P.hechas/8*100}%"></i></div></div>
+  <div class="card"><h3>12 competencias</h3>${months(P)}</div>
+  <div class="card"><h3>Fortalezas</h3><ul class="list">${P.fortalezas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3 style="margin-top:12px">Brechas por cerrar</h3><ul class="list">${P.brechas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`},
 rhPortada(){return `<div class="top"><div class="logo">Rumbo</div><span class="chip">Gerencia de RR. HH.</span></div><section class="hero fade"><h1>${saludo()}, Lucía.</h1><p>Este mes tu gente lleva ${HORAS} horas de su plan de desarrollo, con examen aprobado.</p>${ROUTE}</section>
   <button class="btn" id="dash">Ver cómo va mi equipo</button><button class="link" id="mine">Mi propio plan: Liderazgo, lección 4 de 8</button>`},
 rhTablero(){const F=EMP.filter(e=>(S.fG=='Todos'||e.grupo==S.fG)&&(S.fA=='Todas'||e.area==S.fA));
@@ -527,7 +561,7 @@ rhTablero(){const F=EMP.filter(e=>(S.fG=='Todos'||e.grupo==S.fG)&&(S.fA=='Todas'
 function detail(e){return `<div class="det fade"><strong>${esc(e.nombre)}</strong><dl><dt>Área</dt><dd>${esc(e.area)} (${e.grupo})</dd><dt>Rumbo</dt><dd>${esc(e.destino)}</dd><dt>Competencia</dt><dd>${esc(e.comp)}</dd><dt>Lecciones</dt><dd>${e.aprob} de 8 · nota ${e.nota||'sin nota'}</dd><dt>Racha</dt><dd>${e.racha} días</dd><dt>Horas</dt><dd>${e.canj} canjeadas · ${e.guard} guardadas</dd><dt>Estado</dt><dd>${e.estado}</dd></dl></div>`}
 function countBox(){if(S.count==null)return '';return `<div class="card"><h3>Interés medido (solo lo ve el equipo)</h3><p class="hint">${S.count.t} inscripciones: ${S.count.e} de empleados y ${S.count.r} de RR. HH.</p></div>`}
 
-function render(){let k=S.scr;if(k=='portada'&&S.role=='rh')k='rhPortada';if(k=='portada'&&S.role=='jefe')k='jefePortada';V.innerHTML=VIEWS[k]();bind();loadCount()}
+function render(){let k=S.scr;if(k=='portada'&&S.role=='emp'&&S.perfil)k='home';if(k=='portada'&&S.role=='rh')k='rhPortada';if(k=='portada'&&S.role=='jefe')k='jefePortada';V.innerHTML=VIEWS[k]();bind();loadCount()}
 
 /* ---------- acciones ---------- */
 async function loadCount(){if(!db||!user||S.countLoading||S.count!=null)return;try{if(!(await user.canEdit()))return;S.countLoading=true;
@@ -550,9 +584,10 @@ Respuestas del examen inicial:
 5. Caso corto: ${casoTxt}
 6. Viaja ${a.viaje}, ${a.min} minutos por trayecto
 Compara la autoevaluación con el caso para fijar el punto de partida: si se califica alto pero falla el caso, empieza por lo básico; si acierta y se califica alto, sáltate lo básico y empieza por una competencia más avanzada. Escribe en español de Guatemala, segunda persona (tú), frases cortas, sin emojis ni rayas largas.
-Responde solo JSON: {"donde":"1-2 frases","meta":"1 frase con fecha","fortalezas":["3"],"brechas":["3"],"okr":{"objetivo":"con fecha","krs":["KR de lecciones con nota mínima (10 %)","KR de 1 reto aplicado al mes validado por el jefe (70 %)","KR de conversaciones con mentor (20 %)"]},"comps":[{"nombre":"12 competencias en orden, una por mes","por":"solo en la primera: por qué empieza ahí"}]}`);
-    if(!r.comps||r.comps.length<6||!r.okr)throw 0;S.p={...fresh(ANDREA),...r,nombre:'Andrea',area:a.area,destino:a.destino,mesActual:0,leccion:1,hechas:0}}
-  catch(e){S.p={...fresh(ANDREA),...planFB(a),area:a.area,destino:a.destino||'Comercial',mesActual:0,leccion:1,hechas:0}}
+Responde solo JSON: {"donde":"1-2 frases","meta":"1 frase con fecha","fortalezas":["3 frases nominales sin verbo conjugado, por ejemplo Dominio de Excel"],"brechas":["3 frases nominales sin verbo conjugado, por ejemplo Negociación con clientes"],"okr":{"objetivo":"con fecha","krs":["KR de lecciones con nota mínima (10 %)","KR de 1 reto aplicado al mes validado por el jefe (70 %)","KR de conversaciones con mentor (20 %)"]},"comps":[{"nombre":"12 competencias en orden, una por mes","por":"solo en la primera: por qué empieza ahí"}]}`);
+    if(!r.comps||r.comps.length<6||!r.okr)throw 0;S.p={...fresh(ANDREA),...r,nombre:'Andrea',area:a.area,destino:a.destino,mesActual:0,leccion:1,hechas:0,retos:0,mentor:0}}
+  catch(e){S.p={...fresh(ANDREA),...planFB(a),area:a.area,destino:a.destino||'Comercial',mesActual:0,leccion:1,hechas:0,retos:0,mentor:0}}
+  S.emp=S.p;S.perfil=true;S.fromSignup=true;savePerfil();
   S.lesson=null;S.mode=null;S.busy=false;render()}
 
 async function makeLesson(){S.busy=true;render();const p=S.p,c=p.comps[p.mesActual].nombre;
@@ -577,7 +612,7 @@ async function check(){const e=S.exam,i=S.ei;
 function cont(){const done=S.lives<=0||S.ei==4;
   if(!done){S.ei++;S.sel=null;S.checked=null;window.scrollTo(0,0);return render()}
   const answered=S.ei+1,score=answered-S.wrong,ok=S.lives>0&&S.ei==4;
-  if(ok){S.p.hechas=Math.min(8,S.p.hechas+1);S.racha++}
+  if(ok){S.p.hechas=Math.min(8,S.p.hechas+1);S.racha++;savePerfil()}
   S.resu={ok,score,coment:ok?'':'Repasa las ideas clave y vuelve a intentarlo.'};S.canje=null;go('resultado')}
 
 let playing=false,ttsOk=true;
@@ -614,8 +649,13 @@ async function downloadCSV(){const m=$('#csvMsg');const t=csvText();
   try{await navigator.clipboard.writeText(t);m.textContent='Esta vista no permite descargar: copiamos el CSV para que lo pegues en Excel.'}catch(e){m.textContent='Esta vista no permite descargar ni copiar el CSV.'}}
 
 function bind(){const on=(s,f,ev='click')=>document.querySelectorAll(s).forEach(el=>el.addEventListener(ev,f));const D=e=>e.currentTarget.dataset;
-  on('#start',()=>{if(S.nuevo){S.dq=0;go('diag')}else go('leccion')});
-  on('#have',()=>{S.p=fresh(ANDREA);S.nuevo=false;S.lesson=null;S.mode=null;go('leccion')});
+  on('#start',()=>{S.dq=0;go('diag')});
+  on('#have',()=>{S.p=fresh(ANDREA);S.emp=S.p;S.perfil=true;savePerfil();S.lesson=null;S.mode=null;go('portada')});
+  on('#go-lesson',()=>go('leccion'));on('#plan-full',()=>{S.fromSignup=false;go('plan')});
+  on('#home',()=>{stopAudio();S.mode=null;go('portada')});
+  on('#reset',()=>{clearPerfil();S.emp=null;S.perfil=false;S.p=fresh(ANDREA);S.ans={tiempo:'',area:'Finanzas',anios:'3',destino:'',otro:'',self:{},caso:[],viaje:'',min:''};S.caso=null;S.lesson=null;go('portada')});
+  on('#toHome',()=>{if(S.resu&&S.resu.ok)S.p.leccion=Math.min(8,S.p.hechas+1);S.fromSignup=false;S.resu=null;S.mode=null;S.lesson=null;savePerfil();go('portada')});
+  on('#back-team',()=>go('jefeEquipo'));
   on('#ex0',()=>{S.ans.tiempo='Cuando armo el análisis de rentabilidad por cliente y descubro qué cliente nos deja dinero y cuál no. También cuando preparo propuestas de precio con el equipo de ventas.';render()});
   on('#f-tiempo',e=>S.ans.tiempo=e.target.value,'input');on('#f-otro',e=>S.ans.otro=e.target.value,'input');
   on('#f-area',e=>S.ans.area=e.target.value,'change');on('#f-anios',e=>S.ans.anios=e.target.value,'input');on('#f-min',e=>S.ans.min=e.target.value,'input');
@@ -632,7 +672,6 @@ function bind(){const on=(s,f,ev='click')=>document.querySelectorAll(s).forEach(
     if(q==6&&(!a.viaje||!a.min))S.err='Dinos cómo viajas y cuánto tardas.';
     if(S.err)return render();
     if(q==6)return makePlan();S.dq++;window.scrollTo(0,0);render();if(S.dq==4&&!S.caso)getCaso()});
-  on('#toLesson',()=>{S.nuevo=false;go('leccion')});
   on('[data-mode]',e=>{S.mode=D(e).mode;if(!S.lesson)makeLesson();else render()});
   on('#play',playLesson);
   on('#noon',()=>{stopAudio();makeExam()});
@@ -642,22 +681,22 @@ function bind(){const on=(s,f,ev='click')=>document.querySelectorAll(s).forEach(
   on('#retry',()=>{S.mode=null;go('leccion')});
   on('[data-grupo]',e=>{S.grupo=D(e).grupo;S.canje=null;render()});
   on('[data-canje]',e=>{const k=D(e).canje;if(S.canje==k)return;if(S.canje=='guardar')S.banco--;S.canje=k;if(k=='guardar')S.banco=Math.min(8,S.banco+1);render()});
-  on('#toForm',()=>{if(S.role=='emp'){S.sent=false;go('interes')}else{if(S.resu&&S.resu.ok)S.p.leccion=Math.min(8,S.p.hechas+1);S.resu=null;S.mode=null;S.lesson=null;go('portada')}});on('#form',submitForm,'submit');
+  on('#toForm',()=>{if(S.resu&&S.resu.ok)S.p.leccion=Math.min(8,S.p.hechas+1);S.resu=null;savePerfil();S.sent=false;go('interes')});on('#form',submitForm,'submit');
   on('#restart',()=>{if(S.resu&&S.resu.ok)S.p.leccion=Math.min(8,S.p.hechas+1);S.sent=false;S.resu=null;S.mode=null;S.lesson=null;go('portada')});
   on('#dash',()=>go('rhTablero'));on('#team',()=>go('jefeEquipo'));on('#pilot',()=>{S.sent=false;go('interes')});on('#csv',downloadCSV);
   on('#mine',()=>{S.p=fresh(PERSONAS[S.role]);S.lesson=null;S.mode=null;go('leccion')});
   on('[data-ok]',e=>{PEND[+D(e).ok].st='ok';S.why=null;render()});
   on('[data-no]',e=>{S.why=+D(e).no;render();const w=$('#why');if(w)w.focus()});
   on('[data-send]',e=>{const k=+D(e).send,m=($('#why')?.value||'').trim();if(!m){$('#why').placeholder='Escribe el motivo para enviarlo';return}PEND[k].st='no';PEND[k].m=m;S.why=null;render()});
-  on('[data-rd]',e=>{const k=+D(e).rd;S.rDet=S.rDet===k?null:k;render()});
+  on('[data-rd]',e=>{S.rp=+D(e).rd;go('jefePlan')});
   on('[data-fg]',e=>{S.fG=D(e).fg;S.det=null;if(S.fA!='Todas'&&!EMP.some(x=>x.area==S.fA&&(S.fG=='Todos'||x.grupo==S.fG)))S.fA='Todas';render()});on('[data-fa]',e=>{S.fA=D(e).fa;S.det=null;render()});
   on('[data-met]',e=>{S.met=D(e).met;render()});on('[data-wk]',e=>{S.wk=+D(e).wk;render()});
   on('[data-det]',e=>{const k=+D(e).det;S.det=S.det===k?null:k;render()});
   on('[data-cfg]',e=>{S.cfg[D(e).cfg]=e.currentTarget.checked},'change');
 }
-const setRole=r=>{stopAudio();S.role=r;S.ans={tiempo:'',area:'Finanzas',anios:'3',destino:'',otro:'',self:{},caso:[],viaje:'',min:''};S.caso=null;S.dq=0;S.racha=5;S.banco=4;S.canje=null;['emp','jefe','rh'].forEach(x=>$('#r-'+x).classList.toggle('on',x==r));S.p=fresh(PERSONAS[r]);S.nuevo=r=='emp';S.lesson=null;S.mode=null;S.resu=null;S.sent=false;S.det=null;S.rDet=null;S.why=null;go('portada')};
+const setRole=r=>{stopAudio();S.role=r;S.ans={tiempo:'',area:'Finanzas',anios:'3',destino:'',otro:'',self:{},caso:[],viaje:'',min:''};S.caso=null;S.dq=0;S.racha=5;S.banco=4;S.canje=null;['emp','jefe','rh'].forEach(x=>$('#r-'+x).classList.toggle('on',x==r));S.p=r=='emp'?(S.emp||fresh(ANDREA)):fresh(PERSONAS[r]);S.fromSignup=false;S.lesson=null;S.mode=null;S.resu=null;S.sent=false;S.det=null;S.rDet=null;S.why=null;go('portada')};
 ['emp','jefe','rh'].forEach(x=>$('#r-'+x).addEventListener('click',()=>setRole(x)));
-if(location.hash=='#test')window.__rumbo={S,EMP,PEND};
+if(TEST)window.__rumbo={S,EMP,PEND};
 render();
 }
 </script>
