@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es" data-ui="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumbo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálida y de logro, como una app de hábitos que te anima sin vigilarte.
+   IDEA: un camino de lecciones que se desbloquean una tras otra, como paradas de una ruta.
+   PICTURE: la ruta del mes (8 paradas), la celebración de la hora ganada y el tablero del equipo.
+   COLOUR and TYPE: índigo, coral, menta y crema; Baloo 2 para títulos, Nunito para texto.
+   LAYOUT: una columna de celular, botones grandes con sombra de botón físico. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF8EE,#17152F);--card:light-dark(#FFFFFF,#221F45);--ink:light-dark(#2E2A6B,#F3F0FF);--soft:light-dark(#6B6894,#B9B5E0);
+--indigo:#2E2A6B;--indigo2:#1E1B4D;--coral:#FF6B4A;--coral2:#D9472A;--mint:#2EC4A0;--mint2:#1E9A7D;--cream:#FFF8EE;--lav:#8D88D6;
+--line:light-dark(#EDE4D3,#34306A);--tint:light-dark(#FFEDE7,#3A2440);--mtint:light-dark(#E2F7F1,#1D3A3A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,8vw,38px)}h2{font-size:24px}h3{font-size:19px}
+p{margin:0}
+.proto{position:sticky;top:0;z-index:20;background:var(--indigo2);color:#fff;font-size:13px;font-weight:700;text-align:center;padding:6px 12px}
+.app{max-width:480px;margin:0 auto;padding:12px 16px 40px}
+.roles{display:flex;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px;margin:4px 0 14px}
+.roles span{align-self:center;font-size:13px;color:var(--soft);padding:0 4px;white-space:nowrap}
+.roles button{flex:1;border:0;background:none;color:var(--ink);font:800 15px Nunito,system-ui,sans-serif;border-radius:10px;min-height:40px;cursor:pointer;padding:0 4px}
+.roles button.on{background:var(--indigo);color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.logo{font:800 22px "Baloo 2",system-ui,sans-serif;color:var(--coral)}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;white-space:nowrap}
+.chip.c{background:var(--tint);border-color:transparent;color:var(--coral2)}
+.chip.m{background:var(--mtint);border-color:transparent;color:var(--mint2)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;margin:12px 0}
+.btn{display:block;width:100%;border:0;border-radius:16px;min-height:54px;padding:12px 16px;font:800 17px Nunito,system-ui,sans-serif;cursor:pointer;color:#fff;background:var(--coral);box-shadow:0 5px 0 var(--coral2);margin:10px 0 14px;transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--coral2)}
+.btn.m{background:var(--mint);box-shadow:0 5px 0 var(--mint2)}
+.btn.i{background:var(--indigo);box-shadow:0 5px 0 var(--indigo2)}
+.btn.g{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn:disabled{background:var(--line);color:var(--soft);box-shadow:0 5px 0 var(--line);cursor:default}
+.link{background:none;border:0;color:var(--soft);font:700 15px Nunito,system-ui,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;padding:0;text-align:left}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.hero{background:var(--indigo);color:#fff;border-radius:24px;padding:22px 18px 18px;margin:6px 0 4px;overflow:hidden}
+.hero h1{color:#fff}.hero p{color:#DCD8FF;margin-top:8px;font-size:17px}
+.hero svg{display:block;width:100%;height:auto;margin-top:14px}
+.quote{font-size:14px;color:var(--soft);border-left:4px solid var(--mint);padding:4px 10px;margin:8px 0}
+.quote b{display:block;font-size:13px;font-weight:700}
+.bar{height:14px;background:var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--mint);border-radius:999px;transition:width .4s}
+.step{font-size:13px;font-weight:800;color:var(--soft);margin:4px 0 6px}
+label{display:block;font-weight:800;margin:14px 0 6px}
+textarea,input,select{width:100%;font:16px Nunito,system-ui,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;min-height:48px}
+textarea{min-height:110px;resize:vertical}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font:700 16px Nunito,system-ui,sans-serif;min-height:52px;cursor:pointer;box-shadow:0 3px 0 var(--line)}
+.opt.on{border-color:var(--lav);background:light-dark(#EEEDFB,#2C2960);box-shadow:0 3px 0 var(--lav)}
+.opt.ok{border-color:var(--mint);background:var(--mtint);box-shadow:0 3px 0 var(--mint)}.opt.bad{border-color:var(--coral);background:var(--tint);box-shadow:0 3px 0 var(--coral)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.scale button{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;min-height:44px;font:800 16px Nunito,system-ui,sans-serif;cursor:pointer}
+.scale button.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.hint{font-size:14px;color:var(--soft);margin-top:4px}
+.ex{background:none;border:0;color:var(--coral2);font:800 14px Nunito,system-ui,sans-serif;cursor:pointer;padding:6px 0;min-height:36px}
+.load{display:flex;align-items:center;gap:12px;padding:30px 4px;font-weight:700}
+.spin{width:28px;height:28px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--coral);animation:sp 1s linear infinite;flex:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.list{margin:6px 0 0;padding:0;list-style:none}.list li{padding:6px 0;border-bottom:1px solid var(--line)}.list li:last-child{border:0}
+.months{display:grid;gap:6px;margin-top:8px}
+.mo{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;padding:8px;border-radius:12px}
+.mo b{font:800 13px Nunito,system-ui,sans-serif;color:var(--soft);padding-top:2px}.mo.now{background:var(--tint)}.mo small{display:block;color:var(--soft);font-size:13px}
+.path{display:flex;justify-content:space-between;align-items:center;margin:14px 0 6px;position:relative}
+.path:before{content:"";position:absolute;left:18px;right:18px;top:50%;height:6px;margin-top:-3px;background:var(--line);border-radius:6px}
+.stop{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 14px Nunito,system-ui,sans-serif;background:var(--card);border:3px solid var(--line);color:var(--soft)}
+.stop.done{background:var(--mint);border-color:var(--mint2);color:#fff}.stop.now{background:var(--coral);border-color:var(--coral2);color:#fff;transform:scale(1.15)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:14px 10px;font:800 16px Nunito,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--line);min-height:96px}
+.mode small{display:block;font-weight:600;font-size:13px;color:var(--soft);margin-top:4px}
+.mode svg{width:30px;height:30px;display:block;margin:0 auto 6px}
+.drive{background:#0E0C24;color:#fff;border-radius:24px;padding:22px 18px;text-align:center}
+.drive p{color:#B9B5E0}.drive .big{width:120px;height:120px;border-radius:50%;border:0;background:var(--coral);box-shadow:0 6px 0 var(--coral2);margin:18px auto;display:grid;place-items:center;cursor:pointer}
+.drive .big svg{width:52px;height:52px}
+.scene{background:var(--indigo);color:#fff;border-radius:22px;padding:22px 18px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
+.scene h3{color:#fff;font-size:24px;margin-bottom:8px}.scene p{color:#E6E3FF}
+.scene .n{position:absolute;top:14px;left:18px;font:800 13px Nunito,system-ui,sans-serif;color:#FFB5A3}
+.scene .o{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:var(--coral);opacity:.9}
+.scene .o2{position:absolute;right:50px;top:40px;width:56px;height:56px;border-radius:50%;background:var(--mint)}
+.fade{animation:fd .45s ease}@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.win{text-align:center;padding:10px 0}
+.win .medal{width:132px;height:132px;margin:6px auto 10px;display:block;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+/* examen tipo lección */
+.qtop{display:flex;align-items:center;gap:12px;margin:2px 0 22px}
+.x{border:0;background:none;color:var(--soft);font:800 26px Nunito,system-ui,sans-serif;width:44px;height:44px;cursor:pointer;flex:none}
+.qtop .bar{flex:1;height:16px}
+.hearts{display:flex;gap:2px;flex:none}.hearts svg{width:24px;height:24px}
+.qk{font-size:14px;font-weight:800;color:var(--lav);margin-bottom:6px}
+.qq{font:700 24px/1.2 "Baloo 2",system-ui,sans-serif;margin-bottom:20px;text-wrap:balance}
+.exam{padding-bottom:190px}
+.foot{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bg);border-top:2px solid var(--line)}
+.foot .in{max-width:480px;margin:0 auto;padding:14px 16px 18px}
+.foot.ok{background:var(--mtint);border-color:transparent}.foot.bad{background:var(--tint);border-color:transparent}
+.foot h3{font-size:22px}.foot.ok h3{color:var(--mint2)}.foot.bad h3{color:var(--coral2)}
+.foot p{font-size:15px;margin-top:2px}
+.foot .btn{margin:12px 0 0}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* tableros */
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px}
+.kpi b{display:block;font:800 28px "Baloo 2",system-ui,sans-serif;line-height:1.1}.kpi span{font-size:13px;color:var(--soft);font-weight:700}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.f{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer}
+.f.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.cols{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:12px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;border:0;background:none;padding:0;cursor:pointer;color:var(--ink)}
+.col i{display:block;width:100%;background:var(--lav);border-radius:10px 10px 4px 4px;transition:height .4s}
+.col.on i{background:var(--coral)}
+.col b{font:800 15px Nunito,system-ui,sans-serif;margin-bottom:4px}
+.col small{font-size:13px;color:var(--soft);font-weight:700;margin-top:6px;white-space:nowrap}
+.hb{display:grid;grid-template-columns:96px 1fr 44px;gap:8px;align-items:center;padding:5px 0;font-size:14px}
+.hb span:first-child{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .track{height:14px;background:var(--line);border-radius:999px;overflow:hidden}.hb .track i{display:block;height:100%;border-radius:999px;background:var(--mint);transition:width .4s}
+.hb b{text-align:right;font-size:14px}
+.stack{display:flex;height:22px;border-radius:999px;overflow:hidden;margin:10px 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.split{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:8px 0 4px}.split i:first-child{background:var(--coral)}.split i:last-child{background:var(--mint)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:13px;color:var(--soft);font-weight:800;padding:6px 4px;border-bottom:2px solid var(--line)}
+td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+td.r,th.r{text-align:right;white-space:nowrap}td small{font-size:13px}
+tr.tap{cursor:pointer}tr.tap:hover td,tr.sel td{background:var(--mtint)}
+.lock{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--soft);margin:2px 0 8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.row>div{flex:1 1 0}.row>.chip{flex:none;max-width:46%;white-space:normal;text-align:center;justify-content:center;line-height:1.2}
+.req .row{display:block}.req .row>.chip{display:inline-flex;max-width:none;margin-top:8px}.req .acts{display:flex;gap:8px;margin-top:8px}.req .acts .mini{flex:1;white-space:normal}
+.chip{max-width:100%}.top .chip{white-space:nowrap}
+.row small{display:block;color:var(--soft);font-size:13px}
+.acts{display:flex;gap:6px;flex:none}
+.mini{border:2px solid var(--mint);background:var(--mtint);color:var(--mint2);border-radius:12px;font:800 14px Nunito,system-ui,sans-serif;min-height:40px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.mini.no{border-color:var(--coral);background:var(--tint);color:var(--coral2)}
+.req{border-bottom:1px solid var(--line);padding:10px 0}.req:last-child{border:0}
+.req .why{display:flex;gap:6px;margin-top:8px}.req .why input{min-height:42px;padding:8px 10px;font-size:16px}
+.det{background:var(--mtint);border-radius:16px;padding:14px;margin-top:10px}
+.det dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0;font-size:14px}.det dt{color:var(--soft);font-weight:700}.det dd{margin:0;font-weight:700}
+.tog{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);margin:0;font-weight:700}
+.tog input{width:24px;height:24px;min-height:0;flex:none;accent-color:var(--mint)}
+.note{font-size:13px;color:var(--soft);margin-top:8px}
+.ai{font-size:13px;font-weight:800;color:var(--soft);text-align:center;margin-top:18px}
+.err{color:var(--coral2);font-weight:700;font-size:14px;margin-top:6px}
+
+/* ---------- versiones de interfaz ---------- */
+/* A · Pulida: misma identidad, menos bordes, superficies con sombra suave */
+:root[data-ui=a] .card,:root[data-ui=a] .kpi{border:0;box-shadow:0 1px 2px rgba(30,27,77,.06),0 10px 24px -16px rgba(30,27,77,.28)}
+:root[data-ui=a] .opt,:root[data-ui=a] .mode{border-width:2px}
+/* B · Sendero: el camino de lecciones es la imagen; secciones sin tarjetas */
+:root[data-ui=b] .card{background:none;border:0;border-top:2px solid var(--line);border-radius:0;padding:18px 0 6px;margin:8px 0}
+:root[data-ui=b] .hero{margin:6px -16px 4px;border-radius:0 0 32px 32px;padding:24px 20px 20px}
+:root[data-ui=b] .kpi{border:0;background:var(--mtint)}
+:root[data-ui=b] .kpi:nth-child(2){background:var(--tint)}
+.vpath{display:none}
+:root[data-ui=b] .path,:root[data-ui=b] .lessonCard .hint{display:none}
+:root[data-ui=b] .vpath{display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0 4px}
+.vnode{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 20px Nunito,system-ui,sans-serif;border:0;color:#fff;background:var(--line);box-shadow:0 6px 0 light-dark(#D9CFBC,#262350);position:relative}
+.vnode.done{background:var(--mint);box-shadow:0 6px 0 var(--mint2)}
+.vnode.now{background:var(--coral);box-shadow:0 6px 0 var(--coral2);width:78px;height:78px}
+.vnode.lock{color:var(--soft)}
+.vnode .tag{position:absolute;left:calc(100% + 12px);white-space:nowrap;font-size:14px;font-weight:800;color:var(--coral2);background:var(--tint);border-radius:10px;padding:4px 10px}
+/* C · Madrugada: pensada para las 5 a. m. del trayecto; oscura siempre y con el sol en coral */
+:root[data-ui=c]{color-scheme:dark;--bg:#14122B;--card:#1F1C44;--ink:#F3F0FF;--soft:#B9B5E0;--line:#34306A;--tint:#3A2440;--mtint:#173A36}
+:root[data-ui=c] .hero{background:var(--coral);color:var(--indigo2)}
+:root[data-ui=c] .hero h1{color:var(--indigo2)}:root[data-ui=c] .hero p{color:#3B1A12}
+:root[data-ui=c] .hero svg path:first-child{stroke:#C94A2E}
+:root[data-ui=c] .card,:root[data-ui=c] .kpi{border-color:transparent}
+:root[data-ui=c] .proto{background:#0B0A1C}
+:root[data-ui=c] .btn{background:var(--mint);box-shadow:0 5px 0 var(--mint2);color:#0B2A23}
+:root[data-ui=c] .btn.i{background:#4A45A0;box-shadow:0 5px 0 #2E2A6B;color:#fff}
+:root[data-ui=c] .btn.m{background:var(--coral);box-shadow:0 5px 0 var(--coral2);color:#fff}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="proto">Prototipo de clase · UVG · datos de ejemplo</div>
+<div class="app">
+  <div class="roles" aria-label="Ver como">
+    <span>Ver como</span>
+    <button id="r-emp" class="on" type="button">Empleada</button>
+    <button id="r-jefe" type="button">Jefe</button>
+    <button id="r-rh" type="button">RR. HH.</button>
+  </div>
+  <main id="v"></main>
+  <p class="ai" id="aiState">Rumbo: conectando…</p>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const V=$('#v');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=new Date();
+const saludo=()=>{const h=now.getHours();return h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches'};
+const finMes=new Date(now.getFullYear(),now.getMonth()+1,0);
+const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fmtD=d=>d.getDate()+' '+MESES[d.getMonth()];
+const vence=fmtD(finMes);
+const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSdJx5g5tdnXqZ2NOGdQEkhcatkej7mVyADdtsaOhz5xX3fsDA/viewform';
+
+/* ---------- capacidades ---------- */
+let sample=null,db=null,user=null,downloads=null,tts=null;
+const setAI=()=>{$('#aiState').textContent=sample?'Rumbo está en línea: arma tu plan, tus lecciones y tus exámenes en vivo.':'Rumbo sin conexión en esta vista: se usa contenido de respaldo.'};
+if(window.claude&&claude.use){
+  claude.use('sample').then(x=>{sample=x;setAI()}).catch(()=>setAI());
+  claude.use('db').then(x=>{db=x;render()}).catch(()=>{});
+  claude.use('user').then(async x=>{user=x;try{S.canWrite=!!(x&&await x.can('data.write'))}catch(e){}render()}).catch(()=>{});
+  claude.use('downloads').then(x=>{downloads=x}).catch(()=>{});
+  claude.use('tts').then(x=>{tts=x}).catch(()=>{});
+}else setAI();
+setTimeout(setAI,11000);
+
+async function ask(prompt,tier){
+  if(!sample) throw new Error('sin IA');
+  const r=await sample(prompt,{modelTier:tier||'default'});
+  const t=r.text||'';const a=t.indexOf('{'),b=t.lastIndexOf('}');
+  return JSON.parse(t.slice(a,b+1));
+}
+
+/* ---------- datos de ejemplo ---------- */
+const COMP={
+  Comercial:['Precios y márgenes','Lectura de mercado','Negociación con clientes','Presentaciones comerciales','Gestión de cartera','Pronóstico de ventas','Trade marketing','Canales de venta','Revenue management','Propuesta de valor al cliente','Indicadores comerciales','Plan de cuenta clave'],
+  Mercadeo:['Investigación de mercados','Insights del consumidor','Estrategia de marca','Marketing digital','Analítica de campañas','Segmentación','Contenido y storytelling','Lanzamiento de productos','Presupuesto de mercadeo','Experiencia del cliente','Medios pagados','Plan anual de marca'],
+  Finanzas:['Modelos financieros','Presupuesto y forecast','Análisis de inversiones','Flujo de caja','Costeo','Indicadores financieros','Comunicación de resultados','Control de gastos','Riesgo financiero','Finanzas para no financieros','Excel avanzado','Tableros de gestión'],
+  Liderazgo:['Conversaciones de desarrollo','Feedback efectivo','Delegación','Gestión del cambio','Coaching','Manejo de conflictos','Planificación de equipo','Comunicación ejecutiva','Toma de decisiones','Bienestar del equipo','Indicadores de personas','Liderazgo por resultados']
+};
+const SELF={Comercial:['Precios y márgenes','Lectura de mercado','Negociación','Presentaciones'],Mercadeo:['Investigación de mercados','Marca','Marketing digital','Analítica'],Finanzas:['Modelos financieros','Presupuesto','Análisis de inversiones','Comunicación de resultados'],Liderazgo:['Feedback','Delegación','Coaching','Conflictos']};
+const KR3=d=>['Aprobar 12 competencias con nota promedio de 80 % o más','Completar 1 reto aplicado al mes, validado por tu jefe','Tener 4 conversaciones con un mentor de '+d];
+
+const ANDREA={nombre:'Andrea',area:'Finanzas',destino:'Comercial',
+  donde:'Analista de finanzas con 3 años en la empresa. Disfrutas armar análisis de rentabilidad por cliente; te cuesta presentar frente a otras áreas.',
+  meta:'Pasar a un puesto comercial júnior en noviembre de 2027.',
+  fortalezas:['Dominas Excel y los números del negocio','Entiendes costos y rentabilidad','Eres ordenada con los plazos'],
+  brechas:['Negociar con clientes','Presentar a públicos no financieros','Leer el mercado y la competencia'],
+  okr:{objetivo:'Estar lista para un puesto comercial júnior en noviembre de 2027',krs:KR3('el área comercial')},
+  comps:COMP.Comercial.map((n,i)=>({nombre:n,por:i==0?'Es el puente entre lo que ya sabes de finanzas y el área comercial.':''})),
+  mesActual:0,leccion:7,hechas:6};
+const CARLOS={nombre:'Carlos',area:'Finanzas',destino:'Liderazgo',donde:'Jefe de finanzas con 6 reportes directos.',meta:'Llegar a jefatura regional de finanzas en 2027.',fortalezas:['Conoce el negocio de punta a punta'],brechas:['Delegar','Dar feedback'],okr:{objetivo:'Estar listo para una jefatura regional en noviembre de 2027',krs:KR3('dirección financiera')},comps:COMP.Liderazgo.map(n=>({nombre:n,por:''})),mesActual:0,leccion:2,hechas:1};
+const LUCIA={nombre:'Lucía',area:'RR. HH.',destino:'Liderazgo',donde:'Gerente de RR. HH.; aprueba el programa.',meta:'Llevar a su equipo a conversaciones de desarrollo mensuales.',fortalezas:['Conoce a la gente de planta y oficina'],brechas:['Coaching','Indicadores de personas'],okr:{objetivo:'Que cada persona de su equipo tenga una conversación de desarrollo al mes',krs:KR3('liderazgo')},comps:COMP.Liderazgo.map(n=>({nombre:n,por:''})),mesActual:0,leccion:4,hechas:3};
+const PERSONAS={emp:ANDREA,jefe:CARLOS,rh:LUCIA};
+const fresh=p=>({...p,comps:p.comps.map(c=>({...c}))});
+
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const FN=['Andrea','José','María','Luis','Ana','Carlos','Lucía','Diego','Gabriela','Pablo','Sofía','Javier','Daniela','Kevin','Valeria','Fernando','Paola','Marco','Alejandra','Héctor','Mónica','Rodrigo','Claudia','Eduardo','Mariela','Óscar','Karla','Byron','Lorena','Edgar','Ingrid','Mynor','Silvia','Walter','Jennifer','Erick','Rocío','Selvin','Fabiola','Julio'];
+const LN=['Morales','López','García','Pérez','Hernández','Castillo','Gálvez','Ramírez','Juárez','Méndez','Cifuentes','Orellana','Barrios','Estrada','Monzón','Chávez','Ruiz','Aguilar','Solís','Recinos'];
+const AREAS=[['Finanzas','Oficina'],['Mercadeo','Oficina'],['Comercial','Oficina'],['RR. HH.','Oficina'],['TI','Oficina'],['Servicio al cliente','Oficina'],['Bodega','Planta'],['Producción','Planta']];
+const DEST=['Comercial','Mercadeo','Finanzas','Liderazgo'];
+const REP=[0,2,10,13,17,19];
+const EMP=FN.map((f,i)=>{
+  let [area,grupo]=AREAS[Math.floor(rnd()*AREAS.length)];
+  if(REP.includes(i))[area,grupo]=['Finanzas','Oficina'];if(i==5)[area,grupo]=['Finanzas','Oficina'];if(i==6)[area,grupo]=['RR. HH.','Oficina'];
+  const destino=i==0?'Comercial':i==5||i==6?'Liderazgo':DEST[Math.floor(rnd()*4)];
+  let hechas=i==0?6:i==6?3:i==5?1:Math.floor(rnd()*9);
+  let reprob=i<7?(i==10?2:0):rnd()<.12?3:rnd()<.18?2:rnd()<.3?1:0;
+  if(i==10)reprob=2;
+  if(reprob==3)hechas=Math.min(hechas,3);if(reprob==2)hechas=Math.min(hechas,5);
+  const aprob=hechas;const canj=grupo=='Planta'?0:Math.floor(rnd()*(aprob+1));
+  const nota=aprob?Math.round(78+rnd()*22):0;
+  const w=[0,0,0,0];let left=aprob;for(let k=0;k<4&&left>0;k++){w[k]=Math.min(2,left);left-=w[k]}
+  return {nombre:f+' '+LN[Math.floor(rnd()*LN.length)],area,grupo,destino,comp:COMP[destino][0],hechas,aprob,canj,guard:aprob-canj,reprob,nota,w,racha:Math.floor(rnd()*12),
+    estado:reprob>=3?'Fuera':reprob==2?'En riesgo':'Al día'};
+});
+EMP[0].nombre='Andrea Morales';EMP[0].nota=92;EMP[0].racha=5;EMP[5].nombre='Carlos Méndez';EMP[6].nombre='Lucía Gálvez';
+const HORAS=EMP.reduce((s,e)=>s+e.aprob,0);
+const PEND=[{i:2,t:'canje',q:'Salir 1 hora antes hoy'},{i:13,t:'canje',q:'Día libre el '+fmtD(new Date(finMes.getFullYear(),finMes.getMonth(),finMes.getDate()-2))+' (8 h guardadas)'},{i:19,t:'canje',q:'Salir 1 hora antes hoy'},
+  {i:0,t:'plan',q:'Plan del año: Finanzas hacia Comercial, 12 competencias, empieza con Precios y márgenes'},
+  {i:17,t:'reto',q:'Reto de '+MESES[now.getMonth()]+': calcular margen y markup de 3 productos y presentarlo en la reunión semanal'},{i:10,t:'reto',q:'Reto de '+MESES[now.getMonth()]+': armar el flujo de caja de diciembre con el nuevo formato'}];
+const TL={canje:'Canjes de horas',plan:'Planes por aprobar',reto:'Retos aplicados por validar'};
+const AL={canje:['Aprobar','Declinar'],plan:['Aprobar','Pedir cambios'],reto:['Validar','No cumplido']};
+const DONE={canje:['Aprobado','Declinado'],plan:['Aprobado','Cambios pedidos'],reto:['Validado','No cumplido']};
+
+/* ---------- estado ---------- */
+const S={role:'emp',scr:'portada',p:fresh(ANDREA),nuevo:true,dq:0,ans:{tiempo:'',area:'Finanzas',anios:'3',destino:'',otro:'',self:{},caso:[],viaje:'',min:''},
+  caso:null,lesson:null,mode:null,exam:null,ei:0,sel:null,lives:2,checked:null,wrong:0,abierta:'',abFb:'',grading:false,
+  resu:null,grupo:'Oficina',canje:null,cfg:{ofSalir:true,ofGuardar:true,plGuardar:true,plExtra:false},
+  banco:4,racha:5,sent:false,count:null,busy:false,err:'',fG:'Todos',fA:'Todas',met:'apr',wk:2,det:null,rDet:null,why:null};
+const go=scr=>{S.scr=scr;S.err='';window.scrollTo(0,0);render()};
+
+/* ---------- respaldo ---------- */
+const CASO_FB=[{q:'Un producto cuesta Q60 y se vende a Q80. ¿Cuál es su margen sobre el precio?',o:['25 %','33 %','20 %','75 %'],c:0},
+  {q:'Subes el precio 10 % y el volumen baja 5 %. ¿Qué pasa con los ingresos?',o:['Suben cerca de 4.5 %','Bajan 5 %','Suben 10 %','No cambian'],c:0}];
+const LESSON_FB={titulo:'Margen y markup: dos números que se confunden',
+  podcast:[{v:'host',t:'Buenos días, soy Rumbo. Hoy, en tu camino, vamos a separar dos números que en las reuniones comerciales se mezclan todo el tiempo: el margen y el markup.'},
+    {v:'guest',t:'Si un producto cuesta cincuenta quetzales y lo vendes a cien, el margen es la ganancia dividida entre el precio: cincuenta por ciento.'},
+    {v:'host',t:'¿Y el markup?'},
+    {v:'guest',t:'El markup divide la misma ganancia entre el costo. Cincuenta entre cincuenta: cien por ciento. Mismo producto, dos números distintos.'},
+    {v:'host',t:'Por eso, cuando alguien de ventas dice que le pone cuarenta por ciento, la primera pregunta es: ¿sobre el costo o sobre el precio?'},
+    {v:'guest',t:'Y el reto de esta semana: busca un producto de tu empresa y calcula los dos. Llévalo a tu reunión con tu jefe.'}],
+  escenas:[{t:'Margen',d:'Ganancia entre precio. Costo Q50, precio Q100: margen de 50 %.'},{t:'Markup',d:'Ganancia entre costo. El mismo producto tiene markup de 100 %.'},{t:'La pregunta clave',d:'Cuando alguien dice «le pongo 40 %», pregunta: ¿sobre el costo o sobre el precio?'},{t:'Reto aplicado',d:'Calcula margen y markup de un producto real y llévalo a tu reunión con tu jefe.'}],
+  puntos:['Margen = ganancia ÷ precio','Markup = ganancia ÷ costo','Un descuento se come el margen más rápido de lo que parece'],reto:'calcular margen y markup de un producto real'};
+const EXAM_FB={mc:[{q:'Costo Q50, precio Q100. ¿Cuál es el markup?',o:['50 %','100 %','150 %','25 %'],c:1},
+  {q:'Costo Q50, precio Q100. ¿Cuál es el margen?',o:['100 %','25 %','50 %','200 %'],c:2},
+  {q:'Alguien dice «le pongo 40 %». ¿Qué conviene preguntar primero?',o:['Si es sobre costo o sobre precio','Si incluye IVA','Cuántas unidades vende','Quién lo aprobó'],c:0},
+  {q:'Con margen de 30 %, das un descuento de 10 %. ¿Cuánto volumen extra necesitas para ganar lo mismo?',o:['10 %','30 %','50 %','5 %'],c:2}],
+  abierta:'En dos líneas: ¿cómo usarías lo de hoy para decidir si conviene una promoción en tu trabajo?'};
+const FB_MAS={
+ Mercadeo:{caso:[{q:'Quieres saber por qué bajaron las ventas de un producto. ¿Qué haces primero?',o:['Hablar con 6 clientes que dejaron de comprar','Bajar el precio 10 %','Lanzar un anuncio','Cambiar el empaque'],c:0},{q:'Una campaña tuvo 20,000 clics y 200 compras. ¿Cuál es la tasa de conversión?',o:['1 %','10 %','0.1 %','2 %'],c:0}],
+  lesson:{titulo:'Preguntar bien: encuesta o entrevista',reto:'entrevistar a dos clientes internos con la pregunta de la última vez',
+   podcast:[{v:'host',t:'Buenos días, soy Rumbo. Hoy vemos cómo saber qué quiere un cliente sin adivinar.'},{v:'guest',t:'Hay dos herramientas. La encuesta mide cuántos piensan algo. La entrevista explica por qué lo piensan.'},{v:'host',t:'¿Y cuál uso primero?'},{v:'guest',t:'Si todavía no sabes qué preguntar, empieza con entrevistas. De cinco a ocho personas te dan los temas; después la encuesta los cuenta.'},{v:'host',t:'¿Cuál es el error más común?'},{v:'guest',t:'Preguntar si comprarían algo. Todos dicen que sí. Mejor pregunta qué hicieron la última vez que tuvieron el problema.'}],
+   escenas:[{t:'Encuesta',d:'Sirve para medir cuántos piensan algo.'},{t:'Entrevista',d:'Sirve para entender por qué lo piensan.'},{t:'El orden',d:'Primero de 5 a 8 entrevistas; luego la encuesta.'},{t:'La pregunta trampa',d:'No preguntes «¿comprarías?». Pregunta qué hicieron la última vez.'}],
+   puntos:['La encuesta cuenta; la entrevista explica','Empieza con 5 a 8 entrevistas','Pregunta por lo que hicieron, no por lo que harían']},
+  exam:{mc:[{q:'¿Para qué sirve mejor una encuesta?',o:['Medir cuántos piensan algo','Entender por qué compran','Diseñar el logo','Fijar el precio'],c:0},{q:'Si aún no sabes qué preguntar, ¿con qué empiezas?',o:['Con entrevistas','Con una encuesta a 1,000 personas','Con un anuncio pagado','Con un descuento'],c:0},{q:'¿Cuántas entrevistas sugiere la lección para encontrar temas?',o:['1 a 2','5 a 8','50','500'],c:1},{q:'¿Qué pregunta da información más confiable?',o:['¿Comprarías esto?','¿Te gusta la idea?','¿Qué hiciste la última vez que te pasó?','¿Cuánto pagarías?'],c:2}],abierta:'En dos líneas: ¿a quién entrevistarías esta semana en tu trabajo y qué le preguntarías?'}},
+ Finanzas:{caso:[{q:'Ingresos Q500,000, costos Q350,000 y gastos Q100,000. ¿Cuál es la utilidad operativa?',o:['Q50,000','Q150,000','Q450,000','Q100,000'],c:0},{q:'Un proyecto cuesta Q100,000 y deja Q25,000 al año. ¿En cuánto tiempo se recupera?',o:['4 años','2.5 años','25 años','1 año'],c:0}],
+  lesson:{titulo:'Supuestos primero: el modelo que se explica solo',reto:'mover todos los números fijos de un modelo tuyo a una pestaña de supuestos',
+   podcast:[{v:'host',t:'Buenos días, soy Rumbo. Hoy vemos cómo armar un modelo financiero que cualquiera entienda.'},{v:'guest',t:'Un buen modelo separa tres cosas: supuestos, cálculos y resultados. Los supuestos van juntos en una sola pestaña.'},{v:'host',t:'¿Por qué en una sola pestaña?'},{v:'guest',t:'Porque cuando el gerente pregunta qué pasa si sube el tipo de cambio, cambias una celda y no veinte.'},{v:'host',t:'¿Qué más hay que evitar?'},{v:'guest',t:'Números escritos a mano dentro de una fórmula. Si ves un siete punto ocho dentro de una fórmula, sácalo a supuestos.'}],
+   escenas:[{t:'Tres capas',d:'Supuestos, cálculos y resultados, cada uno en su lugar.'},{t:'Una pestaña',d:'Todos los supuestos juntos: cambias un escenario en una celda.'},{t:'Nada a mano',d:'Un número fijo dentro de una fórmula se vuelve un error escondido.'},{t:'Reto aplicado',d:'Mueve los números fijos de un modelo tuyo a una pestaña de supuestos.'}],
+   puntos:['Supuestos, cálculos y resultados por separado','Todos los supuestos en una pestaña','Ningún número fijo dentro de una fórmula']},
+  exam:{mc:[{q:'¿Cuáles son las tres partes de un buen modelo?',o:['Supuestos, cálculos y resultados','Ingresos, costos y gastos','Gráficas, tablas y notas','Enero, febrero y marzo'],c:0},{q:'¿Dónde van los supuestos?',o:['En una sola pestaña','Dentro de cada fórmula','En un correo aparte','En los comentarios'],c:0},{q:'Ves =A1*7.8 en una fórmula. ¿Qué haces?',o:['Nada','Sacar el 7.8 a supuestos','Borrar la fórmula','Pintarla de color'],c:1},{q:'¿Qué ventaja da separar los supuestos?',o:['Cambiar un escenario en una celda','Que el archivo pese menos','Que nadie lo edite','Imprimir más rápido'],c:0}],abierta:'En dos líneas: ¿qué archivo de tu trabajo ordenarías así y qué supuesto moverías primero?'}},
+ Liderazgo:{caso:[{q:'Una persona de tu equipo entrega tarde por segunda vez. ¿Qué haces primero?',o:['Preguntarle en privado qué pasa','Llamarle la atención en la reunión','Quitarle el proyecto','Esperar a la evaluación anual'],c:0},{q:'Para delegar bien una tarea, ¿qué es lo más importante?',o:['Dejar claro el resultado y la fecha','Revisar cada paso que hace','Darle solo tareas fáciles','No dar contexto'],c:0}],
+  lesson:{titulo:'La conversación de desarrollo de 15 minutos',reto:'agendar 15 minutos con una persona de tu equipo y hacer las tres preguntas',
+   podcast:[{v:'host',t:'Buenos días, soy Rumbo. Hoy hablamos de la conversación que más ayuda a tu equipo y que casi nadie tiene.'},{v:'guest',t:'Una conversación de desarrollo no es la evaluación. Dura quince minutos y habla del futuro, no del pasado.'},{v:'host',t:'¿Y qué le pregunto a la persona?'},{v:'guest',t:'Tres cosas: qué te dio energía este mes, qué quieres aprender después y cómo te ayudo yo.'},{v:'host',t:'¿Cada cuánto se hace?'},{v:'guest',t:'Una vez al mes. Y la persona habla más que el jefe: setenta por ciento ella, treinta por ciento tú.'}],
+   escenas:[{t:'No es evaluación',d:'Quince minutos sobre el futuro, no sobre los errores.'},{t:'Tres preguntas',d:'¿Qué te dio energía? ¿Qué quieres aprender? ¿Cómo te ayudo?'},{t:'70 / 30',d:'La persona habla la mayor parte del tiempo.'},{t:'Reto aplicado',d:'Agenda 15 minutos con alguien de tu equipo esta semana.'}],
+   puntos:['Es sobre el futuro, no sobre errores','Tres preguntas, 15 minutos, una vez al mes','La persona habla 70 % del tiempo']},
+  exam:{mc:[{q:'¿En qué se enfoca una conversación de desarrollo?',o:['En lo que quiere aprender','En los errores del mes','En el salario','En las metas del área'],c:0},{q:'¿Cuánto dura, según la lección?',o:['15 minutos','2 horas','1 minuto','Un día'],c:0},{q:'¿Quién debería hablar más?',o:['El jefe','La persona','RR. HH.','Nadie'],c:1},{q:'¿Cuál es una de las tres preguntas?',o:['¿Por qué llegaste tarde?','¿Cómo te ayudo yo?','¿Cuánto vendiste?','¿Quién tuvo la culpa?'],c:1}],abierta:'En dos líneas: ¿con quién tendrías esta conversación esta semana y qué le preguntarías primero?'}}
+};
+const fb=(d,k)=>FB_MAS[d]?FB_MAS[d][k]:{caso:CASO_FB,lesson:LESSON_FB,exam:EXAM_FB}[k];
+function planFB(a){const d=a.destino&&COMP[a.destino]?a.destino:'Comercial';
+  return {donde:'Trabajas en '+a.area+' desde hace '+(a.anios||'algunos')+' años. Lo que te hace perder la noción del tiempo: '+(a.tiempo||'sin respuesta').trim().replace(/[.]+$/,'')+'.',
+    meta:'Prepararte para crecer hacia '+d+' en los próximos 12 meses.',fortalezas:['Lo que ya sabes de '+a.area,'Interés claro en '+d],
+    brechas:SELF[d].filter(c=>(a.self[c]||3)<=3).slice(0,3),okr:{objetivo:'Estar lista para un rol de '+d+' en '+MESES[now.getMonth()]+' de '+(now.getFullYear()+1),krs:KR3(d)},
+    comps:COMP[d].map((n,i)=>({nombre:n,por:i==0?'Empiezas por aquí porque conecta lo que ya haces con lo que quieres hacer.':''}))}}
+
+/* ---------- piezas ---------- */
+const ROUTE=`<svg viewBox="0 0 320 90" aria-hidden="true"><path d="M10 70 C 70 70, 70 20, 130 20 S 200 70, 250 50 S 300 20, 310 20" fill="none" stroke="#4A45A0" stroke-width="10" stroke-linecap="round"/><path d="M10 70 C 70 70, 70 20, 130 20 S 200 70, 215 62" fill="none" stroke="#2EC4A0" stroke-width="10" stroke-linecap="round"/>${[[10,70],[70,44],[130,20],[190,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="#2EC4A0" stroke="#fff" stroke-width="3"/>`).join('')}<circle cx="250" cy="50" r="13" fill="#FF6B4A" stroke="#fff" stroke-width="4"/><circle cx="310" cy="20" r="9" fill="#2E2A6B" stroke="#8D88D6" stroke-width="3"/></svg>`;
+const ICON={car:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 20l2-7a3 3 0 0 1 3-2h10a3 3 0 0 1 3 2l2 7"/><rect x="4" y="18" width="24" height="7" rx="2"/><circle cx="9" cy="25" r="2"/><circle cx="23" cy="25" r="2"/></svg>',
+  bus:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="7" y="4" width="18" height="21" rx="3"/><path d="M7 15h18M11 25v3M21 25v3"/><circle cx="11" cy="20" r="1.4"/><circle cx="21" cy="20" r="1.4"/></svg>',
+  play:'<svg viewBox="0 0 32 32"><path d="M10 6l16 10-16 10z" fill="#fff"/></svg>',
+  pause:'<svg viewBox="0 0 32 32"><rect x="8" y="6" width="6" height="20" rx="2" fill="#fff"/><rect x="18" y="6" width="6" height="20" rx="2" fill="#fff"/></svg>',
+  lock:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>'};
+const heart=on=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${on?'#FF6B4A':'none'}" stroke="${on?'#D9472A':'#B9B5E0'}" stroke-width="2"/></svg>`;
+const top=()=>`<div class="top"><div class="logo">Rumbo</div><div style="display:flex;gap:6px"><span class="chip c">Racha: ${S.racha} días</span><span class="chip m">${S.banco} de 8 h</span></div></div>`;
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+
+/* ---------- vistas ---------- */
+const VIEWS={
+portada(){const p=S.p;return top()+`<section class="hero fade"><h1>${saludo()}, ${esc(p.nombre)}.</h1><p>Tu plan de desarrollo ya no se queda en el papel. Lo avanzas en el camino y te devuelve tiempo.</p>${ROUTE}</section>
+  <button class="btn" id="start">Empezar mi hora de camino</button>
+  <p class="quote">«No le molesta ir a la oficina; le molesta el trayecto.»<b>Entrevista simulada a una asistente administrativa de Mixco (Día 3)</b></p>
+  <button class="link" id="have">Ya tengo mi plan: ir a mi lección</button>`},
+diag(){const a=S.ans,q=S.dq,T=7;let body='';
+  if(q==0)body=`<h2>¿Qué parte de tu trabajo te hace perder la noción del tiempo?</h2><p class="hint">Escribe con tus palabras. No hay respuesta correcta.</p><textarea id="f-tiempo" aria-label="Tu respuesta">${esc(a.tiempo)}</textarea><button class="ex" id="ex0">Usar respuesta de ejemplo</button>`;
+  if(q==1)body=`<h2>¿En qué área trabajas y desde hace cuánto?</h2><label for="f-area">Área</label><select id="f-area">${['Finanzas','Mercadeo','Comercial','RR. HH.','TI','Servicio al cliente','Bodega','Producción'].map(x=>`<option ${x==a.area?'selected':''}>${x}</option>`).join('')}</select><label for="f-anios">Años en la empresa</label><input id="f-anios" type="number" inputmode="numeric" min="0" max="45" value="${esc(a.anios)}">`;
+  if(q==2)body=`<h2>¿Hacia dónde quieres crecer este año?</h2><div class="opts">${[['Finanzas','Seguir en mi área y subir de nivel'],['Mercadeo','Moverme a mercadeo'],['Comercial','Moverme a comercial'],['Liderazgo','Liderar personas']].map(([k,t])=>`<button class="opt ${a.destino==k?'on':''}" data-dest="${k}">${t}</button>`).join('')}</div><label for="f-otro">¿Algo más que Rumbo deba saber de tu meta?</label><textarea id="f-otro" style="min-height:80px">${esc(a.otro)}</textarea>`;
+  if(q==3){const L=SELF[a.destino||'Comercial'];body=`<h2>¿Qué tanto dominas estas competencias?</h2><p class="hint">1 = nada, 5 = podría enseñarla.</p>${L.map(c=>`<label>${c}</label><div class="scale">${[1,2,3,4,5].map(n=>`<button data-self="${esc(c)}" data-n="${n}" class="${a.self[c]==n?'on':''}" aria-label="${esc(c)}: ${n}">${n}</button>`).join('')}</div>`).join('')}`}
+  if(q==4||q==5){const k=q-4;if(!S.caso)return `<div class="step">Pregunta ${q+1} de ${T}</div><div class="load"><div class="spin"></div>Rumbo está armando un caso corto para medir tu nivel real…</div>`;
+    const c=S.caso[k];body=`<p class="qk">Caso corto · ${k+1} de 2</p><h2>${esc(c.q)}</h2><div class="opts" style="margin-top:14px">${c.o.map((o,j)=>`<button class="opt ${a.caso[k]===j?'on':''}" data-caso="${k}" data-j="${j}">${esc(o)}</button>`).join('')}</div>`}
+  if(q==6)body=`<h2>¿Cómo viajas a la oficina?</h2><div class="opts">${[['manejando','Manejando'],['pasajero','De pasajero (Uber, carro de alguien)'],['bus','En bus o transporte de la empresa']].map(([k,t])=>`<button class="opt ${a.viaje==k?'on':''}" data-viaje="${k}">${t}</button>`).join('')}</div><label for="f-min">Minutos por trayecto</label><input id="f-min" type="number" inputmode="numeric" min="5" max="240" value="${esc(a.min)}" placeholder="Por ejemplo, 90">`;
+  return `<div class="step">Pregunta ${q+1} de ${T}</div><div class="bar"><i style="width:${(q+1)/T*100}%"></i></div><div class="card fade">${body}</div>${S.err?`<p class="err">${esc(S.err)}</p>`:''}<button class="btn i" id="next">${q==T-1?'Armar mi plan':'Siguiente'}</button>${q>0?'<button class="link" id="back">Volver</button>':''}`},
+plan(){if(S.busy)return `<div class="load"><div class="spin"></div>Rumbo está leyendo tus respuestas y armando tu plan del año…</div>`;
+  const p=S.p;return `<span class="chip m">Enviado a tu jefe directo para aprobar</span><h1 style="margin-top:10px">Tu Rumbo</h1>
+  <div class="card"><h3>Dónde estás</h3><p class="hint">${esc(p.donde)}</p><h3 style="margin-top:12px">A dónde vas</h3><p class="hint">${esc(p.meta)}</p></div>
+  <div class="card"><h3>Objetivo del año</h3><p style="font-weight:800;margin:6px 0">${esc(p.okr.objetivo)}</p><ul class="list">${p.okr.krs.map((k,i)=>`<li><b>${['10 %','70 %','20 %'][i]||''}</b> · ${esc(k)}</li>`).join('')}</ul><p class="note">10 %: lecciones en la app. 70 %: retos en tu trabajo. 20 %: aprender de un mentor.</p></div>
+  <div class="card"><h3>Fortalezas</h3><ul class="list">${p.fortalezas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3 style="margin-top:12px">Brechas por cerrar</h3><ul class="list">${p.brechas.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  <div class="card"><h3>12 competencias, una por mes</h3><div class="months">${p.comps.map((c,i)=>{const d=new Date(now.getFullYear(),now.getMonth()+i,1);return `<div class="mo ${i==0?'now':''}"><b>${MESES[d.getMonth()]}</b><div><strong>${esc(c.nombre)}</strong>${c.por?`<small>${esc(c.por)}</small>`:''}</div></div>`}).join('')}</div></div>
+  <button class="btn" id="toLesson">Ir a mi lección de hoy</button>`},
+leccion(){const p=S.p,c=p.comps[p.mesActual],n=p.leccion;
+  const stops=[1,2,3,4,5,6,7,8].map(i=>`<div class="stop ${i<n?'done':i==n?'now':''}" aria-label="Lección ${i}">${i<n?'✓':i>n?ICON.lock:i}</div>`).join('');
+  let pane='';
+  if(S.busy)pane=`<div class="load"><div class="spin"></div>Rumbo está grabando tu lección de hoy…</div>`;
+  else if(S.mode=='manejando')pane=`<div class="drive fade"><h3 style="color:#fff">Modo manejando</h3><p>No mires la pantalla. Rumbo te va hablando.</p><button class="big" id="play" aria-label="Reproducir o pausar">${ICON.play}</button><p id="say" style="min-height:24px">Toca una vez y sigue la vía.</p></div>`;
+  else if(S.mode=='pasajero'){const e=S.lesson.escenas;pane=`<div class="scene fade" id="scene"><span class="o"></span><span class="o2"></span><span class="n" id="sn">Escena 1 de ${e.length}</span><h3 id="st">${esc(e[0].t)}</h3><p id="sd">${esc(e[0].d)}</p></div><button class="btn i" id="play">Ver lección narrada</button>`}
+  else pane=`<h3 style="margin:14px 0 8px">¿Cómo vas hoy?</h3><div class="modes"><button class="mode" data-mode="manejando">${ICON.car}Voy manejando<small>Solo audio, tipo podcast</small></button><button class="mode" data-mode="pasajero">${ICON.bus}Voy de pasajero<small>Video narrado</small></button></div>`;
+  const zz=[0,46,70,46,0,-46,-70,-46];
+  const vpath=`<div class="vpath">${[1,2,3,4,5,6,7,8].map(i=>`<div class="vnode ${i<n?'done':i==n?'now':'lock'}" style="transform:translateX(${zz[i-1]}px)" aria-label="Lección ${i}">${i<n?'✓':i>n?ICON.lock:i}${i==n?'<span class="tag">Hoy</span>':''}</div>`).join('')}</div>`;
+  return top()+`<div class="card lessonCard"><p class="step">Competencia de ${MESES[now.getMonth()]} · ${esc(p.area)} hacia ${esc(p.destino)}</p><h2>${esc(c.nombre)}</h2><div class="path">${stops}</div>${vpath}<p class="hint">Lección ${n} de 8 · ${p.hechas} aprobadas · la siguiente se abre al aprobar esta</p></div>
+  ${S.lesson&&!S.busy?`<p style="font-weight:800">Hoy: ${esc(S.lesson.titulo)}</p>`:''}${pane}
+  <div class="card"><h3>Pendientes</h3><ul class="list"><li>Examen de esta lección: se libera antes del mediodía</li><li>Reto aplicado de ${MESES[now.getMonth()]}: ${esc(S.lesson?.reto||fb(p.destino,'lesson').reto)}</li><li>Lecciones ${n<8?n+1+' a 8':'8'} de ${esc(c.nombre)}</li><li>Horas guardadas vencen el ${vence}</li></ul></div>
+  ${S.lesson?'<button class="btn m" id="noon">Simular: ya es mediodía</button>':''}`},
+examen(){if(S.busy||!S.exam)return `<div class="load"><div class="spin"></div>Rumbo está armando tu examen con lo que escuchaste hoy…</div>`;
+  const e=S.exam,i=S.ei,isAb=i==4,ck=S.checked;
+  const head=`<div class="qtop"><button class="x" id="quit" aria-label="Salir del examen">×</button><div class="bar"><i style="width:${(i+(ck?1:0))/5*100}%"></i></div><div class="hearts" aria-label="${S.lives} vidas">${heart(S.lives>0)}${heart(S.lives>1)}</div></div>`;
+  let body;
+  if(!isAb){const m=e.mc[i];body=`<p class="qk">Pregunta ${i+1} de 5</p><p class="qq">${esc(m.q)}</p><div class="opts">${m.o.map((o,j)=>{let cl=S.sel===j?'on':'';if(ck){if(j===m.c)cl='ok';else if(S.sel===j)cl='bad'}return `<button class="opt ${cl}" data-pick="${j}" ${ck?'disabled':''}>${esc(o)}</button>`}).join('')}</div>`}
+  else body=`<p class="qk">Pregunta 5 de 5 · respuesta abierta</p><p class="qq">${esc(e.abierta)}</p><textarea id="f-ab" ${ck?'disabled':''} placeholder="Escribe tu respuesta">${esc(S.abierta)}</textarea><p class="hint">Rumbo lee tu respuesta y la califica.</p>`;
+  let foot;
+  if(!ck)foot=`<div class="foot"><div class="in"><button class="btn m" id="check" ${(isAb?S.abierta.trim().length<10:S.sel==null)||S.grading?'disabled':''}>${S.grading?'Rumbo está leyendo…':'Comprobar'}</button></div></div>`;
+  else{const ok=ck=='ok';const msg=isAb?S.abFb:ok?'Sigue así.':'Respuesta correcta: '+e.mc[i].o[e.mc[i].c];
+    foot=`<div class="foot ${ck} fade"><div class="in"><h3>${ok?'¡Correcto!':isAb?'Le faltó un poco':'No es esa'}</h3><p>${esc(msg)}</p><button class="btn ${ok?'m':''}" id="cont">${S.lives==0||isAb?'Ver resultado':'Continuar'}</button></div></div>`}
+  return `<div class="exam ${ck=='bad'?'shake':''}">${head}<div class="fade" key="${i}">${body}</div></div>${foot}`},
+resultado(){const r=S.resu;if(!r)return '<div class="load"><div class="spin"></div>Calificando…</div>';
+  if(!r.ok)return `<div class="win fade"><svg class="medal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="50" fill="#1E1B4D"/><circle cx="60" cy="58" r="50" fill="#2E2A6B"/>${heart(false).replace('<svg viewBox="0 0 24 24">','<svg x="30" y="28" width="60" height="60" viewBox="0 0 24 24">')}</svg><h1>Te quedaste sin vidas</h1><p class="hint" style="margin-top:8px">${r.score} de 5 correctas. ${esc(r.coment)}</p></div><div class="card"><p>Repite la lección antes de que se abra la lección ${Math.min(8,S.p.leccion+1)}. Cada lección se desbloquea al aprobar la anterior.</p></div><button class="btn" id="retry">Repetir la lección</button>`;
+  const pl=S.grupo=='Planta',c=S.cfg;
+  const opts=pl?[c.plGuardar&&['guardar','Guardarla para mi día libre',`${S.banco} de 8 h · vencen el ${vence}`],c.plExtra&&['extra','Cobrarla como hora extra','Se paga con el recargo de ley']]:[c.ofSalir&&['salir','Salir a las 4:00 hoy','Una hora antes de tu salida'],c.ofGuardar&&['guardar','Guardarla',`${S.banco} de 8 h · vencen el ${vence}`]];
+  return `<div class="win fade"><svg class="medal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="50" fill="#D9472A"/><circle cx="60" cy="58" r="50" fill="#FF6B4A"/><circle cx="60" cy="58" r="36" fill="#FFF8EE"/><text x="60" y="72" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="40" fill="#2E2A6B">+1h</text></svg><h1>Aprobaste. Ganaste 1 hora.</h1><p class="hint" style="margin-top:6px">${r.score} de 5 · racha de ${S.racha} días</p></div>
+  <div class="roles" style="margin-top:14px"><span>Soy de</span><button data-grupo="Oficina" class="${pl?'':'on'}">Oficina</button><button data-grupo="Planta" class="${pl?'on':''}">Planta</button></div>
+  <div class="opts">${opts.filter(Boolean).map(([k,t,s])=>`<button class="opt ${S.canje==k?'on':''}" data-canje="${k}">${t}<br><small style="font-weight:600;color:var(--soft)">${s}</small></button>`).join('')||'<p class="hint">RR. HH. no activó opciones de canje para este grupo.</p>'}</div>
+  ${S.canje?`<p class="chip m" style="margin-top:10px">${S.canje=='salir'?'Enviado a tu jefe directo para aprobar':S.canje=='extra'?'Enviado a tu jefe directo y a planilla':'Guardada en tu banco de horas'}</p>`:''}
+  <div class="card"><h3>Tu objetivo del año</h3><p class="hint">${esc(S.p.okr.objetivo)}</p><p class="step" style="margin-top:10px">${esc(S.p.comps[S.p.mesActual].nombre)}: ${S.p.hechas} de 8 lecciones</p><div class="bar"><i style="width:${S.p.hechas/8*100}%"></i></div><p class="step" style="margin-top:10px">Plan del año: competencia ${S.p.mesActual+1} de 12</p><div class="bar"><i style="width:${(S.p.mesActual+S.p.hechas/8)/12*100}%"></i></div></div>
+  <button class="btn" id="toForm">${S.role=='emp'?'Quiero entrar a Rumbo':'Volver a mi inicio'}</button>`},
+interes(){const rh=S.role=='rh';
+  if(S.sent)return `<div class="win fade"><h1>${rh?'Anotamos tu piloto.':'Quedaste inscrita.'}</h1><p class="hint" style="margin-top:8px">${rh?'Es un prototipo de clase: nadie te va a contactar. Tu respuesta cuenta para medir el interés.':'Participar es voluntario. Es un prototipo de clase: tu respuesta cuenta para medir el interés.'}</p></div>${countBox()}<button class="btn g" id="restart">Volver al inicio</button>`;
+  if(!(db&&S.canWrite))return `<h1>${rh?'Prueba Rumbo un mes con tu equipo':'¿Quieres entrar a Rumbo?'}</h1><p class="hint" style="margin-top:6px">${rh?'Sin costo ni compromiso en este prototipo.':'Nadie está obligado. Entras si quieres decidir más sobre tu tiempo y salir del tráfico de la tarde.'}</p>
+  <div class="card"><p>Tu inscripción se guarda en un formulario corto de Google: 6 preguntas, menos de un minuto.</p><a class="btn" href="${FORM_URL}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;line-height:30px" id="gform">${rh?'Pedir un piloto de un mes':'Inscribirme en Rumbo'}</a><p class="note">Se abre en otra pestaña. Es un prototipo de clase: nadie te va a contactar.</p></div>
+  <button class="btn g" id="restart">Volver al inicio</button>`;
+  return `<h1>${rh?'Prueba Rumbo un mes con tu equipo':'¿Quieres entrar a Rumbo?'}</h1><p class="hint" style="margin-top:6px">${rh?'Sin costo ni compromiso en este prototipo.':'Nadie está obligado. Entras si quieres decidir más sobre tu tiempo y salir del tráfico de la tarde.'}</p>
+  <form id="form" class="card"><label for="i-n" style="margin-top:0">Nombre</label><input id="i-n" required autocomplete="name" value="${rh?'':esc(S.p.nombre)}">
+  ${rh?`<label for="i-e">Empresa</label><input id="i-e" required autocomplete="organization"><label for="i-p">¿Cuántas personas tiene tu equipo?</label><input id="i-p" type="number" inputmode="numeric" min="1" required><label for="i-c">Correo</label><input id="i-c" type="email" required autocomplete="email">`
+  :`<label for="i-a">Área donde trabajas</label><input id="i-a" required value="${esc(S.p.area)}"><label for="i-h">¿Qué harías con tu hora ganada?</label><input id="i-h" placeholder="Por ejemplo, llegar a cenar con mis hijos">`}
+  ${S.err?`<p class="err">${esc(S.err)}</p>`:''}<button class="btn" type="submit">${rh?'Quiero un piloto de un mes con mi equipo':'Quiero entrar a Rumbo'}</button></form>${countBox()}`},
+jefePortada(){const n=PEND.filter(p=>!p.st).length;return top()+`<section class="hero fade"><h1>${saludo()}, Carlos.</h1><p>Tienes ${REP.length} reportes directos. ${n?n+' cosas esperan tu visto bueno.':'Tu equipo está al día.'}</p>${ROUTE}</section>
+  <button class="btn" id="team">Revisar a mi equipo</button><button class="link" id="mine">Mi propio plan: Liderazgo, lección 2 de 8</button>`},
+jefeEquipo(){const R=REP.map(i=>({...EMP[i],i}));
+  const grp=['canje','plan','reto'].map(t=>{const L=PEND.filter(p=>p.t==t);return `<div class="card"><h3>${TL[t]}</h3>${L.map(p=>{const k=PEND.indexOf(p),e=EMP[p.i];return `<div class="req"><div class="row" style="border:0;padding:0"><div>${esc(e.nombre)}<small>${esc(p.q)}</small></div>${p.st?`<span class="chip ${p.st=='ok'?'m':'c'}">${DONE[t][p.st=='ok'?0:1]}</span>`:`<div class="acts"><button class="mini" data-ok="${k}">${AL[t][0]}</button><button class="mini no" data-no="${k}">${AL[t][1]}</button></div>`}</div>
+    ${S.why===k?`<div class="why"><input id="why" placeholder="Motivo en una línea" aria-label="Motivo"><button class="mini no" data-send="${k}">Enviar</button></div>`:''}${p.st=='no'&&p.m?`<p class="note">Motivo: ${esc(p.m)}</p>`:''}</div>`}).join('')}</div>`}).join('');
+  return `<div class="lock">${ICON.lock} Solo ves a tus reportes directos</div><h1>Tu equipo</h1><p class="hint" style="margin-top:4px">Aprueba, valida y dales seguimiento. Tú también tienes tu propio plan.</p>${grp}
+  <div class="card"><h3>Cómo van este mes</h3><p class="hint">Toca a una persona para ver su detalle.</p>${R.map(e=>`<button class="row" data-rd="${e.i}" style="width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;text-align:left;cursor:pointer"><div style="flex:1">${esc(e.nombre)}<small>${esc(e.comp)} · ${e.aprob} de 8</small><div class="bar" style="height:10px;margin-top:6px"><i style="width:${e.aprob/8*100}%;${e.estado!='Al día'?'background:var(--coral)':''}"></i></div></div><span class="chip ${e.estado=='Al día'?'m':'c'}">${e.estado}</span></button>${S.rDet===e.i?detail(e):''}`).join('')}</div>`},
+rhPortada(){return `<div class="top"><div class="logo">Rumbo</div><span class="chip">Gerencia de RR. HH.</span></div><section class="hero fade"><h1>${saludo()}, Lucía.</h1><p>Este mes tu gente lleva ${HORAS} horas de su plan de desarrollo, con examen aprobado.</p>${ROUTE}</section>
+  <button class="btn" id="dash">Ver cómo va mi equipo</button><button class="link" id="mine">Mi propio plan: Liderazgo, lección 4 de 8</button>`},
+rhTablero(){const F=EMP.filter(e=>(S.fG=='Todos'||e.grupo==S.fG)&&(S.fA=='Todas'||e.area==S.fA));
+  const act=F.filter(e=>e.estado!='Fuera'),apr=F.reduce((s,e)=>s+e.aprob,0),tot=F.reduce((s,e)=>s+e.aprob+e.reprob,0),can=F.reduce((s,e)=>s+e.canj,0),gu=F.reduce((s,e)=>s+e.guard,0);
+  const wk=[0,1,2,3].map(k=>F.reduce((s,e)=>s+e.w[k],0)),wmax=Math.max(1,...wk);
+  const areas=[...new Set(EMP.map(e=>e.area))];
+  const byA=areas.map(a=>{const L=F.filter(e=>e.area==a);const ap=L.reduce((s,e)=>s+e.aprob,0),t=L.reduce((s,e)=>s+e.aprob+e.reprob,0);return {a,n:L.length,v:S.met=='apr'?pct(ap,t):ap}}).filter(x=>x.n).sort((x,y)=>y.v-x.v);
+  const vmax=S.met=='apr'?100:Math.max(1,...byA.map(x=>x.v));
+  const DC={Comercial:'#FF6B4A',Mercadeo:'#8D88D6',Finanzas:'#2EC4A0',Liderazgo:'#2E2A6B'};
+  const dest=DEST.map(d=>({d,n:F.filter(e=>e.destino==d).length}));
+  const t10=[...F].filter(e=>e.estado!='Fuera').sort((a,b)=>b.aprob-a.aprob||b.nota-a.nota).slice(0,10);
+  const risk=F.filter(e=>e.estado!='Al día');
+  const ap=31+PEND.filter(p=>p.t=='canje'&&p.st=='ok').length,de=4+PEND.filter(p=>p.t=='canje'&&p.st=='no').length,pe=9-PEND.filter(p=>p.t=='canje'&&p.st).length;
+  const c=S.cfg;
+  return `<div class="lock">${ICON.lock} Acceso: gerente que aprueba y responsable del proyecto</div><h1>Tu gente en ${MESES[now.getMonth()]}</h1>
+  <div class="filters" style="margin-top:12px">${['Todos','Oficina','Planta'].map(g=>`<button class="f ${S.fG==g?'on':''}" data-fg="${g}">${g}</button>`).join('')}</div>
+  <div class="filters">${['Todas',...areas].map(a=>{const n=EMP.filter(e=>(S.fG=='Todos'||e.grupo==S.fG)&&(a=='Todas'||e.area==a)).length;return n?`<button class="f ${S.fA==a?'on':''}" data-fa="${esc(a)}">${esc(a)} · ${n}</button>`:''}).join('')}</div>
+  ${F.length?'':'<p class="hint">No hay personas con ese filtro.</p>'}
+  <div class="kpis" style="margin-top:8px"><div class="kpi"><b>${apr}</b><span>horas de plan completadas</span></div><div class="kpi"><b>${pct(apr,tot)} %</b><span>exámenes aprobados</span></div><div class="kpi"><b>${act.length} de ${F.length}</b><span>personas activas</span></div><div class="kpi"><b>${Math.round(F.reduce((s,e)=>s+e.racha,0)/(F.length||1))}</b><span>días de racha promedio</span></div></div>
+  <div class="card"><h3>Horas completadas por semana</h3><p class="hint">Toca una semana. Meta: 2 lecciones por persona.</p><div class="cols">${wk.map((v,k)=>`<button class="col ${S.wk==k?'on':''}" data-wk="${k}"><b>${v}</b><i style="height:${v/wmax*100}%"></i><small>${k==3?"En curso":"Sem "+(k+1)}</small></button>`).join('')}</div>
+    <p class="note">Semana ${S.wk+1}: ${wk[S.wk]} horas de ${act.length*2} posibles (${pct(wk[S.wk],act.length*2)} %).</p></div>
+  <div class="card"><div class="top" style="margin:0"><h3>Por área</h3><div class="filters" style="padding:0"><button class="f ${S.met=='apr'?'on':''}" data-met="apr">% aprobado</button><button class="f ${S.met=='h'?'on':''}" data-met="h">Horas</button></div></div>
+    ${byA.map(x=>`<div class="hb"><span>${esc(x.a)}</span><div class="track"><i style="width:${x.v/vmax*100}%"></i></div><b>${x.v}${S.met=='apr'?' %':''}</b></div>`).join('')}</div>
+  <div class="card"><h3>Hacia dónde quieren crecer</h3><div class="stack">${dest.filter(x=>x.n).map(x=>`<i style="width:${x.n/F.length*100}%;background:${DC[x.d]}" title="${x.d}"></i>`).join('')}</div><div class="legend">${dest.map(x=>`<span><i style="background:${DC[x.d]}"></i>${x.d} ${x.n}</span>`).join('')}</div></div>
+  <div class="card"><h3>Horas canjeadas y guardadas</h3><div class="split"><i style="width:${pct(can,can+gu)}%"></i><i style="width:${pct(gu,can+gu)}%"></i></div><p class="hint">${can} h canjeadas (salidas temprano) · ${gu} h guardadas, vencen el ${vence}</p>
+    <p class="note">Canjes del mes: ${ap} aprobados, ${de} declinados y ${pe} pendientes. Los aprueba el jefe directo de cada persona.</p></div>
+  <div class="card"><h3>Top 10 del mes</h3><p class="hint">Toca una fila para ver el detalle.</p><table><thead><tr><th>#</th><th>Nombre</th><th class="r">Aprob.</th><th class="r">Nota</th></tr></thead><tbody>${t10.map((e,i)=>{const k=EMP.indexOf(e);return `<tr class="tap ${S.det===k?'sel':''}" data-det="${k}"><td>${i+1}</td><td>${esc(e.nombre)}<br><small style="color:var(--soft)">${esc(e.area)} → ${esc(e.destino)}</small></td><td class="r">${e.aprob}/8</td><td class="r">${e.nota}</td></tr>${S.det===k?`<tr><td colspan="4" style="padding:0;border:0">${detail(e)}</td></tr>`:''}`}).join('')}</tbody></table></div>
+  <div class="card"><h3>En riesgo o fuera del programa</h3>${risk.length?risk.map(e=>`<div class="row"><div>${esc(e.nombre)}<small>${e.reprob} exámenes reprobados este mes</small></div><span class="chip ${e.estado=='Fuera'?'c':''}">${e.estado}</span></div>`).join(''):'<p class="hint">Nadie con este filtro.</p>'}<p class="note">Con 3 reprobados en el mes, la persona sale del programa. Solo lo ve RR. HH.</p></div>
+  <div class="card"><h3>Cómo canjea cada grupo</h3><p class="step" style="margin-top:8px">Oficina</p><label class="tog">Salir 1 hora antes ese día<input type="checkbox" data-cfg="ofSalir" ${c.ofSalir?'checked':''}></label><label class="tog">Guardar para un día libre (máx. 8 h)<input type="checkbox" data-cfg="ofGuardar" ${c.ofGuardar?'checked':''}></label>
+  <p class="step" style="margin-top:12px">Planta</p><label class="tog">Guardar para un día libre (máx. 8 h)<input type="checkbox" data-cfg="plGuardar" ${c.plGuardar?'checked':''}></label><label class="tog">Pagar como hora extra<input type="checkbox" data-cfg="plExtra" ${c.plExtra?'checked':''}></label><p class="note">La hora extra se paga con un recargo mínimo de 50 % (art. 121 del Código de Trabajo).</p></div>
+  <button class="btn i" id="csv">Descargar CSV de los ${EMP.length} empleados</button><p class="hint" id="csvMsg"></p>
+  <button class="btn" id="pilot">Quiero un piloto de un mes con mi equipo</button>`}
+};
+function detail(e){return `<div class="det fade"><strong>${esc(e.nombre)}</strong><dl><dt>Área</dt><dd>${esc(e.area)} (${e.grupo})</dd><dt>Rumbo</dt><dd>${esc(e.destino)}</dd><dt>Competencia</dt><dd>${esc(e.comp)}</dd><dt>Lecciones</dt><dd>${e.aprob} de 8 · nota ${e.nota||'sin nota'}</dd><dt>Racha</dt><dd>${e.racha} días</dd><dt>Horas</dt><dd>${e.canj} canjeadas · ${e.guard} guardadas</dd><dt>Estado</dt><dd>${e.estado}</dd></dl></div>`}
+function countBox(){if(S.count==null)return '';return `<div class="card"><h3>Interés medido (solo lo ve el equipo)</h3><p class="hint">${S.count.t} inscripciones: ${S.count.e} de empleados y ${S.count.r} de RR. HH.</p></div>`}
+
+function render(){let k=S.scr;if(k=='portada'&&S.role=='rh')k='rhPortada';if(k=='portada'&&S.role=='jefe')k='jefePortada';V.innerHTML=VIEWS[k]();bind();loadCount()}
+
+/* ---------- acciones ---------- */
+async function loadCount(){if(!db||!user||S.countLoading||S.count!=null)return;try{if(!(await user.canEdit()))return;S.countLoading=true;
+  const n=async k=>{const sn=await db.collection('interes_'+k).get();const d=sn.docs||sn;return Array.isArray(d)?d.length:(sn.size||0)};
+  const e=await n('empleado'),r=await n('rh');S.count={t:e+r,e,r};S.countLoading=false;if(S.scr=='interes')render()}catch(e){S.countLoading=false}}
+
+async function getCaso(){const a=S.ans;
+  try{const r=await ask(`Eres Rumbo, una app de planes de desarrollo. Una persona de ${a.area} quiere crecer hacia ${a.destino}. Se autoevaluó así (1 a 5): ${JSON.stringify(a.self)}. Escribe 2 preguntas de opción múltiple, cortas y prácticas, en español de Guatemala, con montos en quetzales si aplica, que midan su nivel real en las dos competencias más importantes para ese cambio. Cada opción de máximo 8 palabras. Responde solo JSON: {"caso":[{"q":"...","o":["a","b","c","d"],"c":0}]} donde c es el índice correcto.`,'quick');
+    if(!r.caso||r.caso.length<2)throw 0;S.caso=r.caso.slice(0,2)}catch(e){S.caso=fb(a.destino,'caso')}
+  if(S.scr=='diag')render()}
+
+async function makePlan(){S.busy=true;go('plan');const a=S.ans;
+  const casoTxt=S.caso.map((c,i)=>c.q+' Respondió: '+(c.o[a.caso[i]]??'nada')+(a.caso[i]===c.c?' (correcta)':' (incorrecta)')).join(' | ');
+  try{const r=await ask(`Eres Rumbo, la app de desarrollo. Arma un plan de desarrollo individual medible a 12 meses, con la estructura de un IDP (dónde estás, a dónde vas, fortalezas, brechas, OKR y competencias) y el modelo 70-20-10.
+Respuestas del examen inicial:
+1. Lo que le hace perder la noción del tiempo: "${a.tiempo}"
+2. Área: ${a.area}, ${a.anios} años
+3. Quiere crecer hacia: ${a.destino}. Nota: "${a.otro}"
+4. Autoevaluación (1 a 5): ${JSON.stringify(a.self)}
+5. Caso corto: ${casoTxt}
+6. Viaja ${a.viaje}, ${a.min} minutos por trayecto
+Compara la autoevaluación con el caso para fijar el punto de partida: si se califica alto pero falla el caso, empieza por lo básico; si acierta y se califica alto, sáltate lo básico y empieza por una competencia más avanzada. Escribe en español de Guatemala, segunda persona (tú), frases cortas, sin emojis ni rayas largas.
+Responde solo JSON: {"donde":"1-2 frases","meta":"1 frase con fecha","fortalezas":["3"],"brechas":["3"],"okr":{"objetivo":"con fecha","krs":["KR de lecciones con nota mínima (10 %)","KR de 1 reto aplicado al mes validado por el jefe (70 %)","KR de conversaciones con mentor (20 %)"]},"comps":[{"nombre":"12 competencias en orden, una por mes","por":"solo en la primera: por qué empieza ahí"}]}`);
+    if(!r.comps||r.comps.length<6||!r.okr)throw 0;S.p={...fresh(ANDREA),...r,nombre:'Andrea',area:a.area,destino:a.destino,mesActual:0,leccion:1,hechas:0}}
+  catch(e){S.p={...fresh(ANDREA),...planFB(a),area:a.area,destino:a.destino||'Comercial',mesActual:0,leccion:1,hechas:0}}
+  S.lesson=null;S.mode=null;S.busy=false;render()}
+
+async function makeLesson(){S.busy=true;render();const p=S.p,c=p.comps[p.mesActual].nombre;
+  try{const r=await ask(`Eres Rumbo, la app de desarrollo. Crea la lección ${p.leccion} de 8 de la competencia "${c}" para una persona de ${p.area} que quiere crecer hacia ${p.destino}. La escucha camino al trabajo. Español de Guatemala, ejemplos con empresas y quetzales de Guatemala, sin emojis ni rayas largas.
+Responde solo JSON: {"titulo":"corto","podcast":[{"v":"host o guest","t":"una intervención hablada de 1-3 frases"}],"escenas":[{"t":"título de 1-3 palabras","d":"1-2 frases"}],"puntos":["3 ideas clave"],"reto":"un reto aplicado concreto para su trabajo esta semana"}. El podcast es una conversación de 6 a 8 turnos entre Rumbo, la presentadora (host), y una experta invitada (guest). Rumbo habla en primera persona y se presenta por su nombre. 4 escenas.`,'quick');
+    if(!r.podcast||!r.escenas)throw 0;S.lesson=r}catch(e){S.lesson=fb(p.destino,'lesson')}
+  S.busy=false;render()}
+
+async function makeExam(){S.busy=true;S.exam=null;S.ei=0;S.sel=null;S.lives=2;S.checked=null;S.wrong=0;S.abierta='';S.abFb='';go('examen');const L=S.lesson;
+  try{const r=await ask(`Eres Rumbo, la app de desarrollo. Escribe el examen de esta lección: "${L.titulo}". Ideas clave: ${JSON.stringify(L.puntos)}. Contenido: ${L.podcast.map(x=>x.t).join(' ')}
+4 preguntas de opción múltiple sobre lo escuchado (cada opción de máximo 8 palabras, una sola correcta) y 1 pregunta abierta que pida aplicarlo a su trabajo. Español de Guatemala, sin emojis.
+Responde solo JSON: {"mc":[{"q":"...","o":["a","b","c","d"],"c":0}],"abierta":"..."}`,'quick');
+    if(!r.mc||r.mc.length<4)throw 0;S.exam={mc:r.mc.slice(0,4),abierta:r.abierta}}catch(e){S.exam=fb(S.p.destino,'exam')}
+  S.busy=false;render()}
+
+async function check(){const e=S.exam,i=S.ei;
+  if(i<4){const ok=S.sel===e.mc[i].c;if(!ok){S.lives--;S.wrong++}S.checked=ok?'ok':'bad';return render()}
+  S.grading=true;render();let ab=false,coment='';
+  try{const r=await ask(`Eres Rumbo y calificas una respuesta abierta. Pregunta: "${e.abierta}". Lección: "${S.lesson.titulo}", ideas: ${JSON.stringify(S.lesson.puntos)}. Respuesta: "${S.abierta}". Aprueba si aplica la idea de forma concreta a un trabajo real; repruébala si es vaga, evasiva o no usa la idea de la lección. Responde solo JSON: {"aprobada":true,"comentario":"1 frase amable y concreta, en tú, español de Guatemala"}`,'quick');
+    ab=!!r.aprobada;coment=r.comentario||''}catch(x){ab=S.abierta.trim().length>60;coment=ab?'Aplicaste la idea a tu trabajo.':'Te faltó aplicar la idea a un caso concreto de tu trabajo.'}
+  if(!ab){S.lives--;S.wrong++}S.abFb=coment;S.checked=ab?'ok':'bad';S.grading=false;render()}
+function cont(){const done=S.lives<=0||S.ei==4;
+  if(!done){S.ei++;S.sel=null;S.checked=null;window.scrollTo(0,0);return render()}
+  const answered=S.ei+1,score=answered-S.wrong,ok=S.lives>0&&S.ei==4;
+  if(ok){S.p.hechas=Math.min(8,S.p.hechas+1);S.racha++}
+  S.resu={ok,score,coment:ok?'':'Repasa las ideas clave y vuelve a intentarlo.'};S.canje=null;go('resultado')}
+
+let playing=false,ttsOk=true;
+const LATAM=['es-MX','es-US','es-419','es-CO','es-AR','es-CL','es-PE','es-GT'];
+function latamVoices(){const vs=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>/^es/i.test(v.lang));
+  const rank=v=>{const l=v.lang.replace('_','-');const k=LATAM.findIndex(x=>l.toLowerCase()==x.toLowerCase());return k<0?(/es-ES/i.test(l)?99:50):k};
+  return vs.sort((a,b)=>rank(a)-rank(b))}
+function sayLocal(text,host){return new Promise((res,rej)=>{if(!window.speechSynthesis)return rej();const u=new SpeechSynthesisUtterance(text);u.lang='es-MX';const vs=latamVoices();
+  if(vs.length){const lat=vs.filter(v=>!/es-ES/i.test(v.lang));const pool=lat.length?lat:vs;u.voice=pool[host?0:Math.min(1,pool.length-1)]}
+  u.pitch=host?1:1.12;u.rate=1;u.onend=res;u.onerror=res;speechSynthesis.speak(u)})}
+function stopAudio(){playing=false;try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+async function playLesson(){const L=S.lesson,drive=S.mode=='manejando';
+  if(playing){stopAudio();const b=$('#play');if(b)b.innerHTML=drive?ICON.play:'Ver lección narrada';return}
+  playing=true;const b=$('#play');if(b)b.innerHTML=drive?ICON.pause:'Detener';
+  const lines=L.podcast.map(x=>x.t);const show=i=>{if(drive){const s=$('#say');if(s)s.textContent=i<lines.length?(L.podcast[i].v=='host'?'Rumbo':'Experta invitada')+' hablando…':'Fin de la lección.'}else{const e=L.escenas[Math.min(L.escenas.length-1,Math.floor(i*L.escenas.length/lines.length))],n=L.escenas.indexOf(e);const sc=$('#scene');if(!sc)return;$('#st').textContent=e.t;$('#sd').textContent=e.d;$('#sn').textContent='Escena '+(n+1)+' de '+L.escenas.length;sc.classList.remove('fade');void sc.offsetWidth;sc.classList.add('fade')}};
+  for(let i=0;i<lines.length&&playing;i++){show(i);
+    const host=L.podcast[i].v=='host';let spoken=false;
+    if(tts&&ttsOk){try{await tts.speak(lines[i],{voice:host?'buttery':'airy',language:'es-MX'});spoken=true}catch(e){if(!playing)break;if(e&&e.code!='rate_limited'&&e.code!='busy')ttsOk=false}}
+    if(!spoken&&playing){try{await sayLocal(lines[i],host)}catch(e){await new Promise(r=>setTimeout(r,3000))}}}
+  if(playing){show(lines.length);playing=false;const b2=$('#play');if(b2)b2.innerHTML=drive?ICON.play:'Ver de nuevo'}}
+
+async function submitForm(ev){ev.preventDefault();const rh=S.role=='rh',v=id=>($('#'+id)?.value||'').trim();
+  const doc=rh?{rol:'rh',nombre:v('i-n'),empresa:v('i-e'),personas:Number(v('i-p'))||0,correo:v('i-c')}:{rol:'empleado',nombre:v('i-n'),area:v('i-a'),hora:v('i-h')};
+  doc.fecha=new Date().toISOString();
+  if(!db||!user){S.err='Esta vista no puede guardar respuestas. Abre el enlace con tu cuenta de Claude.';return render()}
+  try{const id=await user.id();await db.collection('interes_'+doc.rol).doc(id).set(doc);S.sent=true;S.err='';S.count=null;render()}
+  catch(e){S.err='No se pudo guardar. Intenta de nuevo.';render()}}
+
+function csvText(){const H=['Nombre','Área','Grupo','Rumbo','Competencia del mes','Lecciones completadas','Exámenes aprobados','Exámenes reprobados','Nota promedio','Horas canjeadas','Horas guardadas','Vencen','Estado'];
+  const q=x=>{const s=String(x);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  return '﻿'+[H,...EMP.map(e=>[e.nombre,e.area,e.grupo,e.destino,e.comp,e.hechas,e.aprob,e.reprob,e.nota,e.canj,e.guard,finMes.toISOString().slice(0,10),e.estado])].map(r=>r.map(q).join(',')).join('\n')}
+async function downloadCSV(){const m=$('#csvMsg');const t=csvText();
+  if(downloads){try{await downloads.save({filename:'rumbo_empleados_'+now.toISOString().slice(0,10)+'.csv',data:t});m.textContent='Listo: CSV descargado.';return}catch(e){}}
+  try{await navigator.clipboard.writeText(t);m.textContent='Esta vista no permite descargar: copiamos el CSV para que lo pegues en Excel.'}catch(e){m.textContent='Esta vista no permite descargar ni copiar el CSV.'}}
+
+function bind(){const on=(s,f,ev='click')=>document.querySelectorAll(s).forEach(el=>el.addEventListener(ev,f));const D=e=>e.currentTarget.dataset;
+  on('#start',()=>{if(S.nuevo){S.dq=0;go('diag')}else go('leccion')});
+  on('#have',()=>{S.p=fresh(ANDREA);S.nuevo=false;S.lesson=null;S.mode=null;go('leccion')});
+  on('#ex0',()=>{S.ans.tiempo='Cuando armo el análisis de rentabilidad por cliente y descubro qué cliente nos deja dinero y cuál no. También cuando preparo propuestas de precio con el equipo de ventas.';render()});
+  on('#f-tiempo',e=>S.ans.tiempo=e.target.value,'input');on('#f-otro',e=>S.ans.otro=e.target.value,'input');
+  on('#f-area',e=>S.ans.area=e.target.value,'change');on('#f-anios',e=>S.ans.anios=e.target.value,'input');on('#f-min',e=>S.ans.min=e.target.value,'input');
+  on('[data-dest]',e=>{S.ans.destino=D(e).dest;S.ans.self={};S.caso=null;S.ans.caso=[];render()});
+  on('[data-self]',e=>{S.ans.self[D(e).self]=+D(e).n;render()});
+  on('[data-caso]',e=>{S.ans.caso[+D(e).caso]=+D(e).j;render()});
+  on('[data-viaje]',e=>{S.ans.viaje=D(e).viaje;render()});
+  on('#back',()=>{S.dq--;S.err='';render()});
+  on('#next',()=>{const a=S.ans,q=S.dq;S.err='';
+    if(q==0&&a.tiempo.trim().length<8)S.err='Cuéntanos un poco más.';
+    if(q==2&&!a.destino)S.err='Elige hacia dónde quieres crecer.';
+    if(q==3&&Object.keys(a.self).length<4)S.err='Califica las 4 competencias.';
+    if((q==4||q==5)&&a.caso[q-4]==null)S.err='Elige una respuesta.';
+    if(q==6&&(!a.viaje||!a.min))S.err='Dinos cómo viajas y cuánto tardas.';
+    if(S.err)return render();
+    if(q==6)return makePlan();S.dq++;window.scrollTo(0,0);render();if(S.dq==4&&!S.caso)getCaso()});
+  on('#toLesson',()=>{S.nuevo=false;go('leccion')});
+  on('[data-mode]',e=>{S.mode=D(e).mode;if(!S.lesson)makeLesson();else render()});
+  on('#play',playLesson);
+  on('#noon',()=>{stopAudio();makeExam()});
+  on('[data-pick]',e=>{if(S.checked)return;S.sel=+D(e).pick;render()});
+  on('#f-ab',e=>{S.abierta=e.target.value;const b=$('#check');if(b)b.disabled=S.abierta.trim().length<10},'input');
+  on('#check',check);on('#cont',cont);on('#quit',()=>{S.mode=null;go('leccion')});
+  on('#retry',()=>{S.mode=null;go('leccion')});
+  on('[data-grupo]',e=>{S.grupo=D(e).grupo;S.canje=null;render()});
+  on('[data-canje]',e=>{const k=D(e).canje;if(S.canje==k)return;if(S.canje=='guardar')S.banco--;S.canje=k;if(k=='guardar')S.banco=Math.min(8,S.banco+1);render()});
+  on('#toForm',()=>{if(S.role=='emp'){S.sent=false;go('interes')}else{if(S.resu&&S.resu.ok)S.p.leccion=Math.min(8,S.p.hechas+1);S.resu=null;S.mode=null;S.lesson=null;go('portada')}});on('#form',submitForm,'submit');
+  on('#restart',()=>{if(S.resu&&S.resu.ok)S.p.leccion=Math.min(8,S.p.hechas+1);S.sent=false;S.resu=null;S.mode=null;S.lesson=null;go('portada')});
+  on('#dash',()=>go('rhTablero'));on('#team',()=>go('jefeEquipo'));on('#pilot',()=>{S.sent=false;go('interes')});on('#csv',downloadCSV);
+  on('#mine',()=>{S.p=fresh(PERSONAS[S.role]);S.lesson=null;S.mode=null;go('leccion')});
+  on('[data-ok]',e=>{PEND[+D(e).ok].st='ok';S.why=null;render()});
+  on('[data-no]',e=>{S.why=+D(e).no;render();const w=$('#why');if(w)w.focus()});
+  on('[data-send]',e=>{const k=+D(e).send,m=($('#why')?.value||'').trim();if(!m){$('#why').placeholder='Escribe el motivo para enviarlo';return}PEND[k].st='no';PEND[k].m=m;S.why=null;render()});
+  on('[data-rd]',e=>{const k=+D(e).rd;S.rDet=S.rDet===k?null:k;render()});
+  on('[data-fg]',e=>{S.fG=D(e).fg;S.det=null;if(S.fA!='Todas'&&!EMP.some(x=>x.area==S.fA&&(S.fG=='Todos'||x.grupo==S.fG)))S.fA='Todas';render()});on('[data-fa]',e=>{S.fA=D(e).fa;S.det=null;render()});
+  on('[data-met]',e=>{S.met=D(e).met;render()});on('[data-wk]',e=>{S.wk=+D(e).wk;render()});
+  on('[data-det]',e=>{const k=+D(e).det;S.det=S.det===k?null:k;render()});
+  on('[data-cfg]',e=>{S.cfg[D(e).cfg]=e.currentTarget.checked},'change');
+}
+const setRole=r=>{stopAudio();S.role=r;S.ans={tiempo:'',area:'Finanzas',anios:'3',destino:'',otro:'',self:{},caso:[],viaje:'',min:''};S.caso=null;S.dq=0;S.racha=5;S.banco=4;S.canje=null;['emp','jefe','rh'].forEach(x=>$('#r-'+x).classList.toggle('on',x==r));S.p=fresh(PERSONAS[r]);S.nuevo=r=='emp';S.lesson=null;S.mode=null;S.resu=null;S.sent=false;S.det=null;S.rDet=null;S.why=null;go('portada')};
+['emp','jefe','rh'].forEach(x=>$('#r-'+x).addEventListener('click',()=>setRole(x)));
+if(location.hash=='#test')window.__rumbo={S,EMP,PEND};
+render();
+}
+</script>
+</body>
+</html>
