@@ -13,8 +13,9 @@ import pytest
 from playwright.sync_api import Page, expect, sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-URL = (ROOT / "index.html").as_uri() + "#test"
-REPORT = ROOT / "reports" / "hallazgos.json"
+import os
+URL = (ROOT / os.environ.get("RUMBO_FILE", "index.html")).as_uri() + "#test"
+REPORT = ROOT / "reports" / ("hallazgos-" + pathlib.Path(os.environ.get("RUMBO_FILE", "index.html")).stem + ".json")
 HALLAZGOS: list[dict] = []
 PHONES = {"iPhone SE": (320, 568), "Android medio": (360, 780), "iPhone 14": (390, 844)}
 

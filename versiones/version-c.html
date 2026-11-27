@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rumbo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<script>{const U=document.documentElement.dataset.ui,F={d:'Bungee&family=Work+Sans:wght@400;600;700;800',e:'Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=IBM+Plex+Mono:wght@500;600',f:'Archivo+Black&family=Space+Grotesk:wght@400;500;700',g:'Instrument+Serif&family=Space+Grotesk:wght@400;500;700'};if(F[U]){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+F[U]+'&display=swap';document.head.appendChild(l)}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cálida y de logro, como una app de hábitos que te anima sin vigilarte.
@@ -92,7 +93,7 @@ textarea{min-height:110px;resize:vertical}
 .qtop{display:flex;align-items:center;gap:12px;margin:2px 0 22px}
 .x{border:0;background:none;color:var(--soft);font:800 26px Nunito,system-ui,sans-serif;width:44px;height:44px;cursor:pointer;flex:none}
 .qtop .bar{flex:1;height:16px}
-.hearts{display:flex;gap:2px;flex:none}.hearts svg{width:24px;height:24px}
+.hearts{display:flex;gap:4px;flex:none}.hearts svg{width:26px;height:24px}
 .qk{font-size:14px;font-weight:800;color:var(--lav);margin-bottom:6px}
 .qq{font:700 24px/1.2 "Baloo 2",system-ui,sans-serif;margin-bottom:20px;text-wrap:balance}
 .exam{padding-bottom:190px}
@@ -175,6 +176,71 @@ tr.tap{cursor:pointer}tr.tap:hover td,tr.sel td{background:var(--mtint)}
 :root[data-ui=c] .btn{background:var(--mint);box-shadow:0 5px 0 var(--mint2);color:#0B2A23}
 :root[data-ui=c] .btn.i{background:#4A45A0;box-shadow:0 5px 0 #2E2A6B;color:#fff}
 :root[data-ui=c] .btn.m{background:var(--coral);box-shadow:0 5px 0 var(--coral2);color:#fff}
+
+/* piezas compartidas por las versiones D a G */
+.vl{display:none}.grid8,.ring8{display:none}
+.g8{position:relative;border-radius:10px;min-height:74px;padding:8px 5px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;font-weight:700;text-align:center}
+.g8 b{display:block;font-size:13px}.g8 small{font-size:13px;font-weight:600}
+.ring8 svg{display:block;width:210px;height:210px;margin:6px auto 0}
+:root:is([data-ui=d],[data-ui=e],[data-ui=f],[data-ui=g]) .path{display:none}
+
+/* D · Camioneta: la ruta del plan como letrero de camioneta; paradas, boletos y rótulo */
+:root[data-ui=d]{color-scheme:light;--bg:#FFF4D6;--card:#FFFFFF;--ink:#141414;--soft:#4A4A4A;--line:#141414;--indigo:#1B4F9C;--indigo2:#123A73;--coral:#D7263D;--coral2:#A11A2C;--mint:#1B4F9C;--mint2:#123A73;--tint:#FFE3E6;--mtint:#E3ECFA;--lav:#1B4F9C}
+:root[data-ui=d] body{font-family:"Work Sans",system-ui,sans-serif}
+:root[data-ui=d] :is(h1,h2,h3,.logo,.qq){font-family:Bungee,"Work Sans",sans-serif;font-weight:400;letter-spacing:.01em}
+:root[data-ui=d] h1{font-size:clamp(26px,7vw,32px)}:root[data-ui=d] .qq{font-size:19px;line-height:1.25}
+:root[data-ui=d] .hero{background:linear-gradient(to bottom,#1B4F9C 0 80%,#F2B705 80% 87%,#D7263D 87% 94%,#141414 94%);border:3px solid #141414;border-radius:12px}
+:root[data-ui=d] :is(.card,.opt,.mode,.kpi,.roles,.f,.scale button,textarea,input,select){border:3px solid #141414;border-radius:10px}
+:root[data-ui=d] :is(.btn,.opt,.mode){box-shadow:0 4px 0 #141414;border-radius:10px}
+:root[data-ui=d] .btn{border:3px solid #141414}
+:root[data-ui=d] .btn.m{background:#F2B705;color:#141414}
+:root[data-ui=d] .vpath{display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;padding:6px 0}
+:root[data-ui=d] .vpath:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:8px;margin-left:-4px;background:#141414;border-radius:4px}
+:root[data-ui=d] .vnode{transform:none!important;width:230px;height:40px;border-radius:8px;border:3px solid #141414;box-shadow:none;justify-content:center;display:flex;align-items:center;gap:8px;font:400 14px Bungee,sans-serif;background:#fff;color:#141414}
+:root[data-ui=d] .vnode .vl{display:inline}:root[data-ui=d] .vnode .vi{display:none}
+:root[data-ui=d] .vnode.done{background:#1B4F9C;color:#fff}:root[data-ui=d] .vnode.now{background:#D7263D;color:#fff;height:48px;width:250px;animation:freno 1.4s infinite}
+:root[data-ui=d] .vnode .tag{display:none}
+@keyframes freno{50%{box-shadow:0 0 0 6px rgba(215,38,61,.25)}}
+
+/* E · Pasaporte de oficio: cada lección aprobada es un sello en una visa */
+:root[data-ui=e]{color-scheme:light;--bg:#F4EEDF;--card:#FBF7EC;--ink:#1E3A5F;--soft:#55667B;--line:#D8CDB4;--indigo:#1E3A5F;--indigo2:#14283F;--coral:#C8102E;--coral2:#940A20;--mint:#2F6B4F;--mint2:#1F4A36;--tint:#F7DADD;--mtint:#DDEBE2;--lav:#1E3A5F}
+:root[data-ui=e] body{font-family:Fraunces,Georgia,serif}
+:root[data-ui=e] :is(h1,h2,h3,.qq){font-family:Fraunces,Georgia,serif;font-weight:800}
+:root[data-ui=e] :is(.step,.chip,.qk,.kpi span,th,.logo,.lock,.proto){font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:0}
+:root[data-ui=e] .hero{border-radius:6px}
+:root[data-ui=e] .hero:before{content:"Pasaporte de oficio · República de Rumbo";display:block;font:600 12.5px "IBM Plex Mono",monospace;color:#E2C66B;margin-bottom:10px}
+:root[data-ui=e] :is(.card,.opt,.mode,.kpi){border-radius:6px}
+:root[data-ui=e] .g8 small{font-size:13px}:root[data-ui=e] .grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px}
+:root[data-ui=e] .g8{border:2px dashed #B9AE95;background:#FBF7EC;color:var(--soft);font-family:"IBM Plex Mono",monospace}
+:root[data-ui=e] .g8.done{border:3px double var(--coral);color:var(--coral);transform:rotate(-6deg);border-radius:50%;aspect-ratio:1;justify-content:center;min-height:0;padding:4px}
+:root[data-ui=e] .g8.done:nth-child(even){transform:rotate(5deg)}
+:root[data-ui=e] .g8.now{border:2px solid var(--indigo);background:#fff;color:var(--indigo)}
+
+/* F · Lotería: la tabla del mes, carta por carta, con frijoles y sombra dura */
+:root[data-ui=f]{color-scheme:light;--bg:#FFF6E5;--card:#FFFFFF;--ink:#141414;--soft:#444;--line:#141414;--indigo:#2B3A8C;--indigo2:#1C275F;--coral:#B3202A;--coral2:#7E1219;--mint:#F5C400;--mint2:#B38F00;--tint:#FBE3E4;--mtint:#FFF0B3;--lav:#2B3A8C}
+:root[data-ui=f] body{font-family:"Space Grotesk",system-ui,sans-serif}
+:root[data-ui=f] :is(h1,h2,h3,.logo,.qq){font-family:"Archivo Black","Space Grotesk",sans-serif;font-weight:400;letter-spacing:-.01em}
+:root[data-ui=f] :is(.card,.opt,.mode,.kpi,.hero,.roles,.f,.scale button,textarea,input,select,.drive,.scene){border:3px solid #141414;border-radius:6px}
+:root[data-ui=f] :is(.btn,.opt,.mode,.kpi,.card){box-shadow:5px 5px 0 #141414}
+:root[data-ui=f] .btn{border:3px solid #141414;border-radius:6px}:root[data-ui=f] .qq{font-size:21px}
+:root[data-ui=f] .btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 #141414}
+:root[data-ui=f] .btn.m{color:#141414}
+:root[data-ui=f] .grid8{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px}
+:root[data-ui=f] .g8{border:3px solid #141414;background:repeating-linear-gradient(45deg,#2B3A8C 0 6px,#3A4AA6 6px 12px);color:#fff;min-height:92px}
+:root[data-ui=f] .g8.done,:root[data-ui=f] .g8.now{background:#fff;color:#141414}
+:root[data-ui=f] .g8.done:after{content:"";position:absolute;left:50%;top:52%;width:22px;height:14px;margin:-7px 0 0 -11px;border-radius:50%;background:#5B3A1E;box-shadow:inset -3px -2px 0 #3E2614}
+:root[data-ui=f] .g8.now{background:#F5C400;box-shadow:4px 4px 0 #B3202A}
+
+/* G · Hora de vuelta: el tiempo que regresa, en anillos; editorial y nocturna */
+:root[data-ui=g]{color-scheme:dark;--bg:#0E1430;--card:#161D40;--ink:#F2EFE8;--soft:#B9B4FF;--line:#2A3260;--indigo:#1E2756;--indigo2:#0A0F26;--coral:#FF6B4A;--coral2:#D9472A;--mint:#B9B4FF;--mint2:#8C86E0;--tint:#3A2440;--mtint:#252C5C;--lav:#B9B4FF}
+:root[data-ui=g] body{font-family:"Space Grotesk",system-ui,sans-serif}
+:root[data-ui=g] :is(h1,h2,h3,.qq){font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:0}
+:root[data-ui=g] h1{font-size:clamp(36px,10vw,46px)}:root[data-ui=g] h2{font-size:30px}:root[data-ui=g] .qq{font-size:27px}
+:root[data-ui=g] .logo{font-family:"Instrument Serif",serif;font-size:28px;font-weight:400}
+:root[data-ui=g] :is(.card,.kpi){border:1px solid var(--line)}
+:root[data-ui=g] .hero{background:#161D40;border:1px solid var(--line)}
+:root[data-ui=g] .btn.m{color:#0E1430}
+:root[data-ui=g] .ring8{display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -332,6 +398,17 @@ const ICON={car:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stro
   play:'<svg viewBox="0 0 32 32"><path d="M10 6l16 10-16 10z" fill="#fff"/></svg>',
   pause:'<svg viewBox="0 0 32 32"><rect x="8" y="6" width="6" height="20" rx="2" fill="#fff"/><rect x="18" y="6" width="6" height="20" rx="2" fill="#fff"/></svg>',
   lock:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>'};
+const life=on=>{const U=document.documentElement.dataset.ui;
+  if(U=='d')return `<svg viewBox="0 0 30 20"><rect x="1" y="2" width="28" height="16" rx="2" fill="${on?'#F2B705':'none'}" stroke="#141414" stroke-width="2" ${on?'':'stroke-dasharray="3 2"'}/><circle cx="1" cy="10" r="3" fill="var(--bg)"/><circle cx="29" cy="10" r="3" fill="var(--bg)"/></svg>`;
+  if(U=='e')return `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="${on?'#C8102E':'#B9AE95'}" stroke-width="2.5" ${on?'':'stroke-dasharray="3 3"'}/><circle cx="12" cy="12" r="5" fill="${on?'#C8102E':'none'}"/></svg>`;
+  if(U=='f')return `<svg viewBox="0 0 26 20"><ellipse cx="13" cy="10" rx="11" ry="7" fill="${on?'#5B3A1E':'none'}" stroke="#141414" stroke-width="2"/></svg>`;
+  return heart(on)};
+const medal=()=>{const U=document.documentElement.dataset.ui;
+  if(U=='d')return `<svg class="medal" viewBox="0 0 220 120" style="width:220px;height:120px" aria-hidden="true"><rect x="6" y="10" width="208" height="100" rx="8" fill="#F2B705" stroke="#141414" stroke-width="4"/><circle cx="6" cy="60" r="12" fill="var(--bg)" stroke="#141414" stroke-width="4"/><circle cx="214" cy="60" r="12" fill="var(--bg)" stroke="#141414" stroke-width="4"/><line x1="160" y1="16" x2="160" y2="104" stroke="#141414" stroke-width="3" stroke-dasharray="6 5"/><text x="84" y="56" text-anchor="middle" font-family="Bungee,sans-serif" font-size="17" fill="#141414">VALE POR</text><text x="84" y="88" text-anchor="middle" font-family="Bungee,sans-serif" font-size="30" fill="#D7263D">1 HORA</text><text x="188" y="66" text-anchor="middle" font-family="Bungee,sans-serif" font-size="14" fill="#141414" transform="rotate(-90 188 62)">RUMBO</text></svg>`;
+  if(U=='e')return `<svg class="medal" viewBox="0 0 140 140" aria-hidden="true"><g transform="rotate(-10 70 70)"><circle cx="70" cy="70" r="60" fill="none" stroke="#C8102E" stroke-width="5"/><circle cx="70" cy="70" r="50" fill="none" stroke="#C8102E" stroke-width="2"/><text x="70" y="62" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="12" fill="#C8102E">ENTRADA</text><text x="70" y="90" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="30" fill="#C8102E">+1 h</text></g></svg>`;
+  if(U=='f')return `<svg class="medal" viewBox="0 0 120 160" style="width:120px;height:160px" aria-hidden="true"><rect x="8" y="8" width="104" height="144" rx="6" fill="#141414"/><rect x="4" y="4" width="104" height="144" rx="6" fill="#fff" stroke="#141414" stroke-width="4"/><text x="56" y="34" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="13" fill="#141414">LA HORA</text><circle cx="56" cy="82" r="30" fill="#F5C400" stroke="#141414" stroke-width="4"/><text x="56" y="92" text-anchor="middle" font-family="Archivo Black,sans-serif" font-size="24" fill="#B3202A">1h</text><text x="56" y="134" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="12" fill="#141414">Vale 1 hora</text></svg>`;
+  if(U=='g')return `<svg class="medal" viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="56" fill="none" stroke="#2A3260" stroke-width="14"/><circle cx="70" cy="70" r="56" fill="none" stroke="#FF6B4A" stroke-width="14" stroke-dasharray="44 400" transform="rotate(-90 70 70)"/><text x="70" y="82" text-anchor="middle" font-family="Instrument Serif,serif" font-size="40" fill="#F2EFE8">+1h</text></svg>`;
+  return `<svg class="medal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="50" fill="#D9472A"/><circle cx="60" cy="58" r="50" fill="#FF6B4A"/><circle cx="60" cy="58" r="36" fill="#FFF8EE"/><text x="60" y="72" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="40" fill="#2E2A6B">+1h</text></svg>`};
 const heart=on=>`<svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="${on?'#FF6B4A':'none'}" stroke="${on?'#D9472A':'#B9B5E0'}" stroke-width="2"/></svg>`;
 const top=()=>`<div class="top"><div class="logo">Rumbo</div><div style="display:flex;gap:6px"><span class="chip c">Racha: ${S.racha} días</span><span class="chip m">${S.banco} de 8 h</span></div></div>`;
 const pct=(a,b)=>b?Math.round(a/b*100):0;
@@ -367,14 +444,18 @@ leccion(){const p=S.p,c=p.comps[p.mesActual],n=p.leccion;
   else pane=`<h3 style="margin:14px 0 8px">¿Cómo vas hoy?</h3><div class="modes"><button class="mode" data-mode="manejando">${ICON.car}Voy manejando<small>Solo audio, tipo podcast</small></button><button class="mode" data-mode="pasajero">${ICON.bus}Voy de pasajero<small>Video narrado</small></button></div>`;
   const zz=[0,36,56,36,0,-36,-56,-36];
   const vFrom=Math.max(1,Math.min(n-2,4)),vTo=Math.min(8,vFrom+4);
-  const vpath=`<div class="vpath">${vFrom>1?`<span class="chip m">${vFrom-1} lecciones aprobadas antes</span>`:''}${[1,2,3,4,5,6,7,8].filter(i=>i>=vFrom&&i<=vTo).map(i=>`<div class="vnode ${i<n?'done':i==n?'now':'lock'}" style="transform:translateX(${zz[i-1]}px)" aria-label="Lección ${i}">${i<n?'✓':i>n?ICON.lock:i}${i==n?'<span class="tag">Hoy</span>':''}</div>`).join('')}</div>`;
-  return top()+`<div class="card lessonCard"><p class="step">Competencia de ${MESES[now.getMonth()]} · ${esc(p.area)} hacia ${esc(p.destino)}</p><h2>${esc(c.nombre)}</h2><div class="path">${stops}</div>${vpath}<p class="hint">Lección ${n} de 8 · ${p.hechas} aprobadas · la siguiente se abre al aprobar esta</p></div>
+  const vpath=`<div class="vpath">${vFrom>1?`<span class="chip m">${vFrom-1} lecciones aprobadas antes</span>`:''}${[1,2,3,4,5,6,7,8].filter(i=>i>=vFrom&&i<=vTo).map(i=>`<div class="vnode ${i<n?'done':i==n?'now':'lock'}" style="transform:translateX(${zz[i-1]}px)" aria-label="Lección ${i}"><span class="vi">${i<n?'✓':i>n?ICON.lock:i}</span><span class="vl">${i<n?'✓ ':''}Parada ${i}${i==n?' · Hoy':''}</span>${i==n?'<span class="tag">Hoy</span>':''}</div>`).join('')}</div>`;
+  const UI=document.documentElement.dataset.ui,CARTAS=['La Ruta','El Tráfico','La Junta','La Jefa','El Cliente','La Meta','El Café','La Hora'];
+  const grid8=`<div class="grid8">${[1,2,3,4,5,6,7,8].map(i=>{const st=i<n?'done':i==n?'now':'lock';return UI=='e'?`<div class="g8 ${st}"><b>${i<n?'VISA':i==n?'HOY':'·'}</b><small>${i<n?'L'+i+' · '+String(now.getDate()-(n-i)*3).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0'):'Lección '+i}</small></div>`:`<div class="g8 ${st}"><b>${i<=n?CARTAS[i-1]:i}</b><small>${i<n?'':i==n?'Hoy':''}</small></div>`}).join('')}</div>`;
+  const C=2*Math.PI*84,seg=C/8;
+  const ring8=`<div class="ring8"><svg viewBox="0 0 210 210" aria-label="Lección ${n} de 8">${[0,1,2,3,4,5,6,7].map(k=>`<circle cx="105" cy="105" r="84" fill="none" stroke="${k+1<n?'#B9B4FF':k+1==n?'#FF6B4A':'#2A3260'}" stroke-width="18" stroke-dasharray="${seg-6} ${C-seg+6}" stroke-dashoffset="${-k*seg}" transform="rotate(-90 105 105)"/>`).join('')}<text x="105" y="104" text-anchor="middle" font-family="Instrument Serif,serif" font-size="44" fill="#F2EFE8">${n-1}/8</text><text x="105" y="132" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="14" fill="#B9B4FF">horas de este mes</text></svg></div>`;
+  return top()+`<div class="card lessonCard"><p class="step">Competencia de ${MESES[now.getMonth()]} · ${esc(p.area)} hacia ${esc(p.destino)}</p><h2>${esc(c.nombre)}</h2><div class="path">${stops}</div>${vpath}${grid8}${ring8}<p class="hint">Lección ${n} de 8 · ${p.hechas} aprobadas · la siguiente se abre al aprobar esta</p></div>
   ${S.lesson&&!S.busy?`<p style="font-weight:800">Hoy: ${esc(S.lesson.titulo)}</p>`:''}${pane}
   <div class="card"><h3>Pendientes</h3><ul class="list"><li>Examen de esta lección: se libera antes del mediodía</li><li>Reto aplicado de ${MESES[now.getMonth()]}: ${esc(S.lesson?.reto||fb(p.destino,'lesson').reto)}</li><li>Lecciones ${n<8?n+1+' a 8':'8'} de ${esc(c.nombre)}</li><li>Horas guardadas vencen el ${vence}</li></ul></div>
   ${S.lesson?'<button class="btn m" id="noon">Simular: ya es mediodía</button>':''}`},
 examen(){if(S.busy||!S.exam)return `<div class="load"><div class="spin"></div>Rumbo está armando tu examen con lo que escuchaste hoy…</div>`;
   const e=S.exam,i=S.ei,isAb=i==4,ck=S.checked;
-  const head=`<div class="qtop"><button class="x" id="quit" aria-label="Salir del examen">×</button><div class="bar"><i style="width:${(i+(ck?1:0))/5*100}%"></i></div><div class="hearts" aria-label="${S.lives} vidas">${heart(S.lives>0)}${heart(S.lives>1)}</div></div>`;
+  const head=`<div class="qtop"><button class="x" id="quit" aria-label="Salir del examen">×</button><div class="bar"><i style="width:${(i+(ck?1:0))/5*100}%"></i></div><div class="hearts" aria-label="${S.lives} vidas">${life(S.lives>0)}${life(S.lives>1)}</div></div>`;
   let body;
   if(!isAb){const m=e.mc[i];body=`<p class="qk">Pregunta ${i+1} de 5</p><p class="qq">${esc(m.q)}</p><div class="opts">${m.o.map((o,j)=>{let cl=S.sel===j?'on':'';if(ck){if(j===m.c)cl='ok';else if(S.sel===j)cl='bad'}return `<button class="opt ${cl}" data-pick="${j}" ${ck?'disabled':''}>${esc(o)}</button>`}).join('')}</div>`}
   else body=`<p class="qk">Pregunta 5 de 5 · respuesta abierta</p><p class="qq">${esc(e.abierta)}</p><textarea id="f-ab" ${ck?'disabled':''} placeholder="Escribe tu respuesta">${esc(S.abierta)}</textarea><p class="hint">Rumbo lee tu respuesta y la califica.</p>`;
@@ -387,7 +468,7 @@ resultado(){const r=S.resu;if(!r)return '<div class="load"><div class="spin"></d
   if(!r.ok)return `<div class="win fade"><svg class="medal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="50" fill="#1E1B4D"/><circle cx="60" cy="58" r="50" fill="#2E2A6B"/>${heart(false).replace('<svg viewBox="0 0 24 24">','<svg x="30" y="28" width="60" height="60" viewBox="0 0 24 24">')}</svg><h1>Te quedaste sin vidas</h1><p class="hint" style="margin-top:8px">${r.score} de 5 correctas. ${esc(r.coment)}</p></div><div class="card"><p>Repite la lección antes de que se abra la lección ${Math.min(8,S.p.leccion+1)}. Cada lección se desbloquea al aprobar la anterior.</p></div><button class="btn" id="retry">Repetir la lección</button>`;
   const pl=S.grupo=='Planta',c=S.cfg;
   const opts=pl?[c.plGuardar&&['guardar','Guardarla para mi día libre',`${S.banco} de 8 h · vencen el ${vence}`],c.plExtra&&['extra','Cobrarla como hora extra','Se paga con el recargo de ley']]:[c.ofSalir&&['salir','Salir a las 4:00 hoy','Una hora antes de tu salida'],c.ofGuardar&&['guardar','Guardarla',`${S.banco} de 8 h · vencen el ${vence}`]];
-  return `<div class="win fade"><svg class="medal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="50" fill="#D9472A"/><circle cx="60" cy="58" r="50" fill="#FF6B4A"/><circle cx="60" cy="58" r="36" fill="#FFF8EE"/><text x="60" y="72" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="40" fill="#2E2A6B">+1h</text></svg><h1>Aprobaste. Ganaste 1 hora.</h1><p class="hint" style="margin-top:6px">${r.score} de 5 · racha de ${S.racha} días</p></div>
+  return `<div class="win fade">${medal()}<h1>Aprobaste. Ganaste 1 hora.</h1><p class="hint" style="margin-top:6px">${r.score} de 5 · racha de ${S.racha} días</p></div>
   <div class="roles" style="margin-top:14px"><span>Soy de</span><button data-grupo="Oficina" class="${pl?'':'on'}">Oficina</button><button data-grupo="Planta" class="${pl?'on':''}">Planta</button></div>
   <div class="opts">${opts.filter(Boolean).map(([k,t,s])=>`<button class="opt ${S.canje==k?'on':''}" data-canje="${k}">${t}<br><small style="font-weight:600;color:var(--soft)">${s}</small></button>`).join('')||'<p class="hint">RR. HH. no activó opciones de canje para este grupo.</p>'}</div>
   ${S.canje?`<p class="chip m" style="margin-top:10px">${S.canje=='salir'?'Enviado a tu jefe directo para aprobar':S.canje=='extra'?'Enviado a tu jefe directo y a planilla':'Guardada en tu banco de horas'}</p>`:''}

@@ -23,22 +23,43 @@ La app está pensada para el celular. En una computadora se ve como una columna 
 
 ## Versiones de interfaz
 
-Las tres comparten la misma lógica y cambian solo la presentación.
+Las siete comparten la misma lógica y pasan las mismas pruebas; cambia cómo se muestran el progreso, las vidas y la recompensa. Se comparan en vivo en la [galería de versiones](https://sara-galvez.github.io/rumbo-prototipo/versiones/).
 
-- [Versión A · Pulida](https://sara-galvez.github.io/rumbo-prototipo/versiones/version-a.html): la identidad original con menos bordes.
-- [Versión B · Sendero](https://sara-galvez.github.io/rumbo-prototipo/versiones/version-b.html): el camino de lecciones en zigzag, sin tarjetas.
-- [Versión C · Madrugada](https://sara-galvez.github.io/rumbo-prototipo/versiones/version-c.html): oscura siempre, pensada para el trayecto de las 5 a. m.
+| Versión | Idea |
+|---|---|
+| A · Pulida | La identidad original con menos bordes. |
+| B · Sendero (principal) | Camino de lecciones en zigzag, lo más cercano a Duolingo. |
+| C · Madrugada | Oscura siempre, para el trayecto de las 5 a. m. |
+| D · Camioneta | El plan como ruta de camioneta: paradas, rótulo y un boleto que vale por una hora. |
+| E · Pasaporte | Cada lección aprobada es un sello en una visa. |
+| F · Lotería | La tabla del mes, carta por carta, con frijoles y sombra dura. |
+| G · Hora de vuelta | El tiempo ganado como un anillo de horas; editorial y nocturna. |
 
-`reports/versiones-comparadas.png` las muestra lado a lado. La versión principal es la B · Sendero; está marcada en la etiqueta `<html data-ui="b">` de `index.html`.
+Las versiones D a G salen de una investigación de apps como Brilliant, Headway, Finch, Forest, Apple Fitness, Spotify en modo auto y referencias visuales guatemaltecas. `reports/versiones-comparadas.png` las muestra lado a lado en cinco pantallas. La versión principal está marcada en `<html data-ui="b">` de `index.html`.
+
+## Demo
+
+[La demo](https://sara-galvez.github.io/rumbo-prototipo/demo/) se reproduce sola y tiene tres partes cortas: empleada, jefe directo y RR. HH. Las grabaciones están en `demo/videos/` (WebM, 1920x1080). Para volver a grabarlas:
+
+```bash
+python3 -m http.server 8765
+uv run --with playwright python tests/grabar_demo.py
+```
 
 ## Pruebas
 
-Las pruebas e2e recorren la app como seis personas (tres niveles de empleada, operario de bodega, jefe y RR. HH.) en tres tamaños de celular. Además de revisar que cada flujo termine bien, anotan hallazgos de usabilidad (desbordes, botones pequeños, letra chica, toques por flujo) en `reports/hallazgos.json`.
+Las pruebas e2e recorren la app como seis personas (tres niveles de empleada, operario de bodega, jefe y RR. HH.) en tres tamaños de celular. Además de revisar que cada flujo termine bien, anotan hallazgos de usabilidad (desbordes, botones pequeños, letra chica, toques por flujo) en `reports/hallazgos-<versión>.json`.
 
 Necesitas [uv](https://docs.astral.sh/uv/) y Google Chrome:
 
 ```bash
 uv run --with pytest --with playwright pytest tests -q
+```
+
+Para probar una versión en particular:
+
+```bash
+RUMBO_FILE=versiones/version-d.html uv run --with pytest --with playwright pytest tests -q
 ```
 
 Para regenerar las capturas de las versiones:
@@ -51,7 +72,8 @@ uv run --with playwright --with pillow python tests/capturas.py
 
 ```
 index.html            la app completa (HTML, CSS y JavaScript en un solo archivo)
-versiones/            las tres versiones de interfaz
+versiones/            las siete versiones de interfaz y su galería
+demo/                 demo que se reproduce sola y sus videos
 tests/                pruebas e2e y script de capturas
 reports/              hallazgos de las pruebas y hoja comparativa
 docs/guion-demo.pdf   cómo correr el demo en clase con tres perfiles
