@@ -23,7 +23,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-
 h1,h2,h3{font-family:"Baloo 2",Nunito,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(30px,8vw,38px)}h2{font-size:24px}h3{font-size:19px}
 p{margin:0}
-.proto{position:sticky;top:0;z-index:20;background:var(--indigo2);color:#fff;font-size:13px;font-weight:700;text-align:center;padding:6px 12px}
+.proto a{color:#fff;margin-left:8px;padding:4px 10px;border:1px solid rgba(255,255,255,.5);border-radius:999px;text-decoration:none;white-space:nowrap}.proto{position:sticky;top:0;z-index:20;background:var(--indigo2);color:#fff;font-size:13px;font-weight:700;text-align:center;padding:6px 12px}
 .app{max-width:480px;margin:0 auto;padding:12px 16px 40px}
 .roles{display:flex;gap:4px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px;margin:4px 0 14px}
 .roles span{align-self:center;font-size:13px;color:var(--soft);padding:0 4px;white-space:nowrap}
@@ -245,7 +245,7 @@ tr.tap{cursor:pointer}tr.tap:hover td,tr.sel td{background:var(--mtint)}
 </style>
 </head>
 <body>
-<div class="proto">Prototipo de clase · UVG · datos de ejemplo</div>
+<div class="proto">Prototipo de clase · UVG · datos de ejemplo <a id="nav-dis" hidden>Diseños y demo</a></div>
 <div class="app">
   <div class="roles" aria-label="Ver como">
     <span>Ver como</span>
@@ -697,6 +697,7 @@ function bind(){const on=(s,f,ev='click')=>document.querySelectorAll(s).forEach(
 const setRole=r=>{stopAudio();S.role=r;S.ans={tiempo:'',area:'Finanzas',anios:'3',destino:'',otro:'',self:{},caso:[],viaje:'',min:''};S.caso=null;S.dq=0;S.racha=5;S.banco=4;S.canje=null;['emp','jefe','rh'].forEach(x=>$('#r-'+x).classList.toggle('on',x==r));S.p=r=='emp'?(S.emp||fresh(ANDREA)):fresh(PERSONAS[r]);S.fromSignup=false;S.lesson=null;S.mode=null;S.resu=null;S.sent=false;S.det=null;S.rDet=null;S.why=null;go('portada')};
 ['emp','jefe','rh'].forEach(x=>$('#r-'+x).addEventListener('click',()=>setRole(x)));
 if(TEST)window.__rumbo={S,EMP,PEND};
+{const n=$('#nav-dis');if(!TEST&&window.top===window&&/github\.io$|^localhost$|^127\.0\.0\.1$|^$/.test(location.hostname)){n.href=location.pathname.includes('/versiones/')?'./':'versiones/';n.hidden=false}}
 render();
 }
 </script>
