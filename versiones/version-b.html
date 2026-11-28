@@ -469,9 +469,8 @@ function planDe(i){const e=EMP[i];if(i==0&&S.emp)return {...S.emp,nota:e.nota};i
 const MES_NOMBRE=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 /* ---------- vistas ---------- */
 const VIEWS={
-portada(){return `<div class="top"><div class="logo">Rumbo</div><span class="chip">Registro</span></div><section class="hero fade"><h1>Te damos la bienvenida a Rumbo.</h1><p>Antes de tu primera lección armamos tu plan del año: 7 preguntas, unos 3 minutos. Solo se hace una vez.</p>${ROUTE}</section>
+portada(){return `<div class="top"><div class="logo">Rumbo</div><span class="chip">Registro</span></div><section class="hero fade"><h1>Te damos la bienvenida a Rumbo.</h1><p>Antes de tu primera lección, Rumbo arma tu plan del año con lo que haces hoy y lo que quieres aprender. Esto se hace una sola vez.</p>${ROUTE}</section>
   <button class="btn" id="start">Crear mi plan</button>
-  <p class="quote">«No le molesta ir a la oficina; le molesta el trayecto.»<b>Entrevista simulada a una asistente administrativa de Mixco (Día 3)</b></p>
   <button class="link" id="have">Entrar con el perfil de ejemplo (Andrea)</button>`},
 home(){const p=S.p,c=p.comps[p.mesActual],n=p.leccion,pl=PEND.find(x=>x.t=='plan');
   return top()+`<h1 class="fade">${saludo()}, ${esc(p.nombre)}.</h1><p class="hint" style="margin-top:6px">Hoy toca la lección ${n} de 8 de ${esc(c.nombre)}.</p>
