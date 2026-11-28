@@ -46,6 +46,16 @@ python3 -m http.server 8765
 uv run --with playwright python tests/grabar_demo.py
 ```
 
+[El video demo](https://sara-galvez.github.io/rumbo-prototipo/demo/video.html) junta las tres perspectivas en un solo recorrido con el diseño Sendero. La versión grabada está en `demo/videos/rumbo-demo.mp4` (1920x1080, 60 fps, 91.65 s, con música original compuesta por código). Para volver a grabarla:
+
+```bash
+python3 -m http.server 8765
+uv run --with playwright --with imageio-ffmpeg python tests/grabar_video.py
+uv run --with numpy --with scipy python tests/musica.py --dur 91.65 --out demo/musica/rumbo-tema.wav
+```
+
+Después se junta el audio con el video usando el ffmpeg de `imageio-ffmpeg`.
+
 ## Pruebas
 
 Las pruebas e2e recorren la app como seis personas (tres niveles de empleada, operario de bodega, jefe y RR. HH.) en tres tamaños de celular. Además de revisar que cada flujo termine bien, anotan hallazgos de usabilidad (desbordes, botones pequeños, letra chica, toques por flujo) en `reports/hallazgos-<versión>.json`.

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>Rumbo · Video demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Video de un solo recorrido (empleada, jefe directo, RR. HH.) en la línea gráfica de Sendero.
+   Pensado para grabarse a 1920x1080 con tests/grabar_video.py; todo el movimiento es CSS o timers,
+   para que el reloj virtual del grabador lo controle cuadro por cuadro. */
+:root{--indigo:#2E2A6B;--indigo2:#1E1B4D;--coral:#E64D2B;--mint:#2EC4A0;--mint2:#1E9A7D;--cream:#FFF8EE;--lav:#8D88D6;--soft:#6B6894;--line:#EDE4D3;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:var(--cream);color:var(--indigo);font-family:Nunito,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.stage{position:absolute;inset:0;display:grid;grid-template-columns:1fr 520px;align-items:center;padding:0 200px 0 230px;gap:80px}
+.copy{max-width:820px}
+.copy>*{transition:opacity .6s var(--ease),transform .7s var(--ease)}
+.copy .s{transition-delay:.08s}
+.out>*{opacity:0;transform:translateY(18px)}
+.ey{font:800 28px Nunito,sans-serif;color:var(--coral);margin-bottom:18px}
+.copy h1{font:800 92px/1.02 "Baloo 2",sans-serif;letter-spacing:-.01em;text-wrap:balance}
+.copy .s{font:600 34px/1.32 Nunito,sans-serif;color:var(--soft);margin-top:26px;max-width:720px;text-wrap:pretty}
+.phone-wrap{transition:transform 1.4s var(--ease),opacity 1s var(--ease)}
+.phone-wrap.away{transform:translateY(40px) scale(.96);opacity:0}
+.phone{position:relative;width:418px;height:910px;border-radius:64px;background:var(--indigo2);padding:52px 14px 14px;box-shadow:0 60px 120px -50px rgba(30,27,77,.55),0 20px 40px -30px rgba(30,27,77,.4),inset 0 0 0 2px #3A3670;transform-origin:50% 60%;transition:transform 9s linear}
+.phone.drift{transform:scale(1.035)}
+.phone iframe{width:390px;height:844px;border:0;border-radius:8px 8px 50px 50px;background:var(--cream);display:block}
+.island{position:absolute;top:14px;left:50%;width:120px;height:34px;margin-left:-60px;border-radius:20px;background:#000}
+.tap{position:absolute;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(230,77,43,.28);border:3px solid rgba(230,77,43,.85);pointer-events:none;opacity:0;z-index:3}
+.tap.go{animation:tap .7s ease-out}
+@keyframes tap{0%{opacity:0;transform:scale(.4)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+
+.card{position:absolute;inset:0;display:grid;place-items:center;background:var(--cream);z-index:5;transition:opacity .9s var(--ease)}
+.card.hide{opacity:0}
+.card .in{display:flex;flex-direction:column;align-items:center;text-align:center;transition:transform 3.2s var(--ease),opacity .9s var(--ease)}
+.card.hide .in{transform:scale(1.04);opacity:0}
+.card .in.enter{animation:rise 1.2s var(--ease)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card .k{font:800 28px Nunito,sans-serif;color:var(--coral);margin-bottom:6px}
+.card h2{font:800 150px/1 "Baloo 2",sans-serif;color:var(--indigo);letter-spacing:-.015em}
+.card h2 span{color:var(--coral)}
+.card.big h2{font-size:200px}
+.card p{font:600 36px/1.35 Nunito,sans-serif;color:var(--soft);margin-top:20px;max-width:1100px;text-wrap:balance}
+/* el sendero: círculos en zigzag como el camino de lecciones de la app */
+.trail{position:relative;width:640px;height:120px;margin-top:56px}
+.trail svg{position:absolute;inset:0}
+.trail svg path{fill:none;stroke:var(--line);stroke-width:6;stroke-linecap:round;stroke-dasharray:2 16}
+.node{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;display:grid;place-items:center;font:800 22px "Baloo 2",sans-serif;color:#fff;background:#E4DDF0;box-shadow:0 6px 0 #D9CFBC;opacity:0;animation:pop .6s cubic-bezier(.2,1.5,.4,1) forwards}
+.node.done{background:var(--mint);box-shadow:0 6px 0 var(--mint2)}
+.node.now{width:70px;height:70px;margin:-35px 0 0 -35px;font-size:28px;background:var(--coral);box-shadow:0 6px 0 #B8391F,0 0 0 10px #FFE3DA}
+.card.hide .node{animation:none;opacity:1}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="card big" id="card"><div class="in" id="cin"></div></div>
+<main class="stage">
+  <div class="copy out" id="copy"><p class="ey" id="ey"></p><h1 id="t"></h1><p class="s" id="s"></p></div>
+  <div class="phone-wrap away" id="wrap"><div class="phone" id="phone"><div class="island"></div><iframe id="app" title="Rumbo"></iframe><div class="tap" id="tap"></div></div></div>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const F=$('app');let W,doc;
+F.src='../index.html#test-perfil';
+const ready=()=>new Promise(r=>{const ok=()=>{if(!F.contentWindow.__rumbo)return false;W=F.contentWindow;doc=F.contentDocument;doc.head.insertAdjacentHTML('beforeend','<style>#aiState{display:none!important}</style>');r();return true};if(F.contentDocument&&F.contentDocument.readyState=='complete'&&ok())return;F.addEventListener('load',function on(){if(ok())F.removeEventListener('load',on)})});
+window.__ready=ready().then(()=>Promise.all([document.fonts.ready,doc.fonts.ready]));
+
+// Sendero de la tarjeta: 7 paradas en zigzag; las primeras n-1 hechas, la n es la actual.
+const XS=[40,130,220,320,420,510,600],YS=[80,36,80,36,80,36,80];
+function trail(n){if(!n)return '';const d='M'+XS.map((x,i)=>x+' '+YS[i]).join(' L');
+  return `<div class="trail"><svg viewBox="0 0 640 120"><path d="${d}"/></svg>${XS.map((x,i)=>{const k=i+1,cl=k<n?'done':k==n?'now':'';return `<span class="node ${cl}" style="left:${x}px;top:${YS[i]}px;animation-delay:${.35+i*.09}s">${k<n?'✓':k==n?k:''}</span>`}).join('')}</div>`}
+async function card(html,hold,big){$('card').classList.toggle('big',!!big);const c=$('cin');c.innerHTML=html;c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');$('card').classList.remove('hide');await wait(hold)}
+function hideCard(){$('card').classList.add('hide')}
+const chapter=(k,t,s,n)=>`<p class="k">${k}</p><h2>${t}</h2><p>${s}</p>${trail(n)}`;
+
+// next(): el texto viejo empieza a salir; el nuevo entra en el mismo instante en que tap() cambia la pantalla.
+let pend=null;
+function next(ey,t,s){$('copy').classList.add('out');pend={ey,t,s,at:performance.now()+500}}
+async function flush(){if(!pend)return;const w=pend.at-performance.now();if(w>0)await wait(w);const p=pend;pend=null;$('ey').textContent=p.ey;$('t').textContent=p.t;$('s').textContent=p.s||'';$('copy').classList.remove('out')}
+async function say(ey,t,s){const c=$('copy');c.classList.add('out');await wait(500);$('ey').textContent=ey;$('t').textContent=t;$('s').textContent=s||'';c.classList.remove('out')}
+async function phoneIn(){const ph=$('phone');ph.style.transition='none';ph.classList.remove('drift');void ph.offsetWidth;ph.style.transition='';$('wrap').classList.remove('away');await wait(60);ph.classList.add('drift')}
+function phoneOut(){$('wrap').classList.add('away');$('copy').classList.add('out')}
+
+// Scroll suave propio (con timers), porque behavior:'smooth' usa el reloj real del navegador.
+async function glide(y,ms=900){const y0=W.scrollY,max=doc.documentElement.scrollHeight-W.innerHeight;y=Math.max(0,Math.min(max,y));if(Math.abs(y-y0)<2)return;
+  const t0=performance.now();for(;;){const p=Math.min(1,(performance.now()-t0)/ms),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;W.scrollTo(0,y0+(y-y0)*e);if(p>=1)break;await wait(16)}}
+const topOf=el=>el.getBoundingClientRect().top+W.scrollY;
+async function show(el,ms){const r=el.getBoundingClientRect();if(r.top<70||r.bottom>W.innerHeight-70)await glide(topOf(el)-W.innerHeight/2+r.height/2,ms)}
+async function tap(sel,after){const el=doc.querySelector(sel);if(!el){console.warn('Video: no encontré',sel);return}await show(el,700);await wait(150);
+  const r=el.getBoundingClientRect(),t=$('tap');t.style.left=(14+r.left+r.width/2)+'px';t.style.top=(52+r.top+r.height/2)+'px';t.classList.remove('go');void t.offsetWidth;t.classList.add('go');await wait(260);if(pend){const w=pend.at-performance.now();if(w>0)await wait(w)}el.click();await flush();await wait(after??900)}
+async function type(sel,text,ms=34){const el=doc.querySelector(sel);await show(el,600);el.focus({preventScroll:true});el.value='';for(const ch of text){el.value+=ch;el.dispatchEvent(new Event('input',{bubbles:true}));await wait(ms)}await wait(350)}
+const h3=txt=>[...doc.querySelectorAll('h3')].find(h=>h.textContent.includes(txt));
+async function toH3(txt,ms=1000){const h=h3(txt);if(!h)return console.warn('Video: no encontré',txt);await glide(topOf(h)-90,ms);await wait(150)}
+
+async function empleada(){
+  window.__mark='Empleada';await card(chapter('Capítulo 1','Empleada','Andrea aprende camino a la oficina.',1),3000);hideCard();await wait(300);phoneIn();
+  await say('Inicio','Su plan del año, a la vista.','Hoy toca la lección 7 del sendero.');await wait(2600);
+  next('Lección del día','Una por trayecto.','Al aprobarla se abre la siguiente.');await tap('#go-lesson',2700);
+  next('Si maneja','Solo escucha.','Pantalla oscura y un botón.');await tap('[data-mode=manejando]',2800);
+  next('Antes del mediodía','Cinco preguntas. Dos vidas.','Una por pantalla, como un juego.');await tap('#noon',1100);
+  const S=W.__rumbo.S;for(let i=0;i<4;i++){await tap(`[data-pick='${S.exam.mc[i].c}']`,300);await tap('#check',i==0?1000:380);await tap('#cont',300)}
+  await type('#f-ab','Antes de aprobar un descuento, calculo el margen de mis 10 clientes.');await tap('#check',1100);
+  next('Aprobada','Gana una hora.','');await tap('#cont',2700);
+  await say('Ella decide','Sale a las 4:00. O la guarda.','Hasta 8 horas para un día libre al mes.');await tap('[data-canje=salir]',3150);
+}
+async function jefe(){
+  phoneOut();await wait(700);
+  window.__mark='Jefe directo';await card(chapter('Capítulo 2','Jefe directo','Carlos aprueba horas y sigue a su equipo.',2),3000);
+  W.scrollTo(0,0);hideCard();await wait(300);phoneIn();
+  next('Jefe directo','Su equipo, en una pantalla.','Rumbo le avisa qué espera su visto bueno.');await tap('#r-jefe',1900);
+  next('Canjes','Aprueba la hora de su gente.','');await tap('#team',1100);await tap("[data-ok='0']",1600);
+  await say('Con criterio','O la declina, con un motivo.','La persona ve por qué.');await tap("[data-no='1']",400);await type('#why','Hoy cerramos planilla');await tap("[data-send='1']",1600);
+  await say('Seguimiento','Y el plan de cada reporte.','Lo que Andrea quiere aprender este año y cómo va.');await toH3('Cómo van');await tap("[data-rd='0']",1200);
+  await glide(doc.querySelector('.jplan').offsetTop+380,1600);await wait(1800);
+}
+async function rrhh(){
+  phoneOut();await wait(700);
+  window.__mark='RR. HH.';await card(chapter('Capítulo 3','RR. HH.','Lucía ve a toda la empresa.',3),3000);
+  W.scrollTo(0,0);hideCard();await wait(300);phoneIn();
+  next('RR. HH.','Toda la empresa, de un vistazo.','Horas de plan, aprobación y personas activas.');await tap('#r-rh',1000);await tap('#dash',2200);
+  await say('Horas','Semana a semana.','Meta: dos lecciones por persona.');await toH3('Horas completadas');await tap("[data-wk='1']",1700);
+  await say('Aprobación','Por área.','Qué equipos aprueban sus exámenes.');await toH3('Por área');await wait(2000);
+  await say('Desempeño','Sus mejores diez.','Un toque y ve el avance de cada quien.');await toH3('Top 10');await tap('[data-det]',2000);
+  await say('A tiempo','Quién necesita ayuda.','Personas en riesgo o fuera del programa.');await toH3('En riesgo');await wait(2600);
+}
+(async()=>{
+  await window.__ready;window.__mark='Apertura';
+  await card('<h2>Rumbo<span>.</span></h2><p>El trayecto al trabajo se vuelve capacitación.<br>Cada curso aprobado te devuelve una hora.</p>',4200,true);
+  try{await empleada();await jefe();await rrhh()}catch(e){console.error(e)}
+  phoneOut();await wait(700);
+  window.__mark='Cierre';await card('<h2>Rumbo<span>.</span></h2><p>Aprende en el camino. Gana tu hora.</p>'+trail(8),4200,true);
+  window.__done=true;
+})();
+}
+</script>
+</body>
+</html>
